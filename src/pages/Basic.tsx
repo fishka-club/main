@@ -4,10 +4,10 @@ import { useData } from '../data'
 export function Home() {
   return (
     <main className="page">
-      <h1 className="title">Заводные фишки</h1>
-      <p className="sub">Велоклуб для тех, кто любит кататься</p>
+      <h1 className="title">FISHKA</h1>
+      <p className="sub">Велоклуб</p>
       <p>
-        Следите за клубным конкурсом: <Link to="/zachety/rating">рейтинг участников</Link> обновляется каждый месяц.
+        Зачеты клуба: <Link to="/zachety/rating/table">клубный рейтинг</Link> обновляется каждый месяц, а в <Link to="/zachety/covidbike/table">Covidbike</Link> идёт игра на весь сезон.
       </p>
     </main>
   )

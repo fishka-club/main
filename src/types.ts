@@ -1,6 +1,6 @@
 export type Member = { id: string; name: string; active: boolean }
 
-// Коллекция monthlyResults: один документ = один участник за один месяц
+// monthlyResults: один документ = один участник за один месяц
 export type Result = {
   memberId: string
   year: number
@@ -9,3 +9,12 @@ export type Result = {
   elevation?: number // набор высоты, м
   points?: number // если не задано — очки = км
 }
+
+// virusTransfers: передача значка Covidbike. from пусто — значок выдан в начале сезона
+export type Transfer = { date: string; from?: string | null; to: string } // date: 'YYYY-MM-DD'
+
+// virusVaccines: вакцина участнику на N дней
+export type Vaccine = { memberId: string; date: string; days: number }
+
+// badgeAwards: выданные клубные значки
+export type BadgeAward = { memberId: string; badge: string; date?: string }

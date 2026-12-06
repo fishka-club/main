@@ -10,15 +10,6 @@
 body { margin: 0; font-family: Roboto, system-ui, sans-serif; background: var(--bg); color: var(--ink); }
 a { color: var(--red); }
 
-.banner { display: flex; align-items: center; gap: 18px; padding: 14px 24px; background: linear-gradient(100deg, #fff 40%, #c9ccd0); }
-.gear { width: 64px; height: 64px; color: var(--red); flex: none; }
-.brand { font: italic 900 clamp(24px, 4vw, 40px)/0.95 Montserrat, sans-serif; text-transform: uppercase; display: flex; flex-direction: column; }
-.brand .red { color: var(--red); }
-.tagline { margin: 0 0 0 auto; font: italic 700 clamp(13px, 1.6vw, 18px) Montserrat, sans-serif; text-transform: uppercase; color: #555; max-width: 240px; }
-
-.topnav { display: flex; background: var(--ink); overflow-x: auto; }
-.topnav a { color: #fff; text-decoration: none; padding: 16px 20px; font-weight: 500; white-space: nowrap; }
-.topnav a.active { background: var(--red); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); padding-right: 30px; }
 .topnav a:focus-visible, .side a:focus-visible, select:focus-visible { outline: 3px solid #ffb3b8; outline-offset: -3px; }
 
 .demo { background: #fff3cd; padding: 8px 24px; font-size: 14px; }
@@ -34,7 +25,6 @@ a { color: var(--red); }
 .title { margin: 0; font: italic 900 clamp(34px, 6vw, 56px)/1 Montserrat, sans-serif; text-transform: uppercase; }
 .sub { margin: 4px 0 18px; padding-bottom: 14px; border-bottom: 3px solid var(--red); font: 500 22px Montserrat, sans-serif; color: var(--muted); }
 
-.tag { display: inline-block; margin: 0 0 14px; padding: 6px 34px 6px 16px; background: var(--red); color: #fff; font: italic 800 22px Montserrat, sans-serif; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
 .period { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
 select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: 700 14px Roboto, sans-serif; background: #fff; }
@@ -66,5 +56,31 @@ td { padding: 12px; text-align: center; border-top: 1px solid var(--line); font-
   .side h2 { display: none; }
   .side a { border-top: 0; white-space: nowrap; }
   .content, .page { margin: 8px; padding: 18px 14px; }
-  .tagline { display: none; }
 }
+
+/* Баннер и девиз */
+.bannerimg { display: block; width: 100%; height: auto; }
+.bannerfallback { padding: 40px 24px; background: var(--ink); color: #fff; font: italic 900 48px Montserrat, sans-serif; }
+.motto { background: #fff; text-align: center; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.motto .la { font: italic 700 18px Montserrat, sans-serif; color: var(--red); }
+.motto small { display: block; font-size: 11px; color: var(--muted); }
+
+/* Верхнее меню: активный пункт — красный параллелограмм, косые линии с обеих сторон */
+.topnav { display: flex; background: var(--ink); overflow-x: auto; }
+.topnav a { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; padding: 16px 28px; font-weight: 500; white-space: nowrap; }
+.topnav a.active { background: var(--red); clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
+.ico { width: 22px; height: 22px; flex: none; }
+.side a { display: flex; align-items: center; gap: 12px; }
+
+/* Вкладки внутри раздела */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.tabs a { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 500; }
+.tabs a.active { background: var(--red); border-color: var(--red); color: #fff; }
+.tabs a:focus-visible { outline: 3px solid #ffb3b8; outline-offset: 2px; }
+.text p, .text li { max-width: 70ch; line-height: 1.5; }
+.chip { display: inline-block; margin: 2px 6px 2px 0; padding: 3px 10px; background: var(--bg); border-radius: 999px; font-size: 13px; }
+.h3 { margin: 22px 0 8px; font: 800 18px Montserrat, sans-serif; }
+.log { list-style: none; margin: 0; padding: 0; }
+.log li { padding: 6px 0; border-top: 1px solid var(--line); }
+.log span { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 8px; }
+.carrier { font-size: 14px; }
