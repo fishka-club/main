@@ -61,9 +61,11 @@ td { padding: 12px; text-align: center; border-top: 1px solid var(--line); font-
 /* Баннер и девиз */
 .bannerimg { display: block; width: 100%; height: auto; }
 .bannerfallback { padding: 40px 24px; background: var(--ink); color: #fff; font: italic 900 48px Montserrat, sans-serif; }
-.motto { background: #fff; text-align: center; padding: 8px 12px; border-bottom: 1px solid var(--line); }
-.motto .la { font: italic 700 18px Montserrat, sans-serif; color: var(--red); }
-.motto small { display: block; font-size: 11px; color: var(--muted); }
+.hero { position: relative; }
+/* Девиз поверх баннера, справа. Цвет и положение правятся здесь */
+.motto { position: absolute; right: clamp(12px, 3vw, 48px); top: 50%; transform: translateY(-50%); text-align: right; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.65); }
+.motto .la { font: italic 800 clamp(14px, 2.6vw, 34px)/1.1 Montserrat, sans-serif; }
+.motto small { display: block; margin-top: 4px; font-size: clamp(10px, 1.2vw, 14px); opacity: .9; }
 
 /* Верхнее меню: активный пункт — красный параллелограмм, косые линии с обеих сторон */
 .topnav { display: flex; background: var(--ink); overflow-x: auto; }

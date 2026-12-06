@@ -29,7 +29,7 @@ export default function App() {
   const { demo } = useData()
   return (
     <>
-      <header>
+      <header className="hero">
         <Banner />
         <div className="motto">
           <span className="la">{MOTTO}</span>
