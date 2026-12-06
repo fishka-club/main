@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react'
-import { NavLink, Navigate, Outlet, useParams } from 'react-router-dom'
+import { useEffect, useState, type ReactNode } from 'react'
+import { NavLink, Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
 import { useData } from '../data'
 import { Icon } from '../icons'
 import { sections, type Block } from '../content'
@@ -7,6 +7,11 @@ import { MONTHS, fmt, points, standings, yearsOf } from '../stats'
 import { virusStandings, virusYears } from '../virus'
 
 export function Zachety() {
+  const { pathname } = useLocation()
+  // на очень узких экранах подменю может прокручиваться: показываем активный пункт
+  useEffect(() => {
+    document.querySelector('.side a.active')?.scrollIntoView({ inline: 'center', block: 'nearest' })
+  }, [pathname])
   return (
     <div className="layout">
       <aside className="side">
