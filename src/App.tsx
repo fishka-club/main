@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Home, Members, Soon } from './pages/Basic'
 import { SectionLayout, TabPage, Zachety } from './pages/Zachety'
 import { useData } from './data'
@@ -27,6 +27,19 @@ function Banner() {
 
 export default function App() {
   const { demo } = useData()
+  const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
+
+  // меню закрывается при переходе, по Esc; пока оно открыто, страница под ним не прокручивается
+  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
+  }, [open])
+
   return (
     <>
       <header className="hero">
@@ -36,6 +49,25 @@ export default function App() {
           <small>({MOTTO_RU})</small>
         </div>
       </header>
+      <div className="mobilebar">
+        <button type="button" className="burger" aria-label="Меню" aria-expanded={open} onClick={() => setOpen(true)}>
+          <Icon name="menu" />
+        </button>
+        <span className="mobilebrand">FISHKA</span>
+      </div>
+      {open && (
+        <>
+          <div className="overlay" onClick={() => setOpen(false)} />
+          <nav className="drawer" aria-label="Меню сайта">
+            <button type="button" className="drawerclose" aria-label="Закрыть меню" onClick={() => setOpen(false)}>
+              <Icon name="close" />
+            </button>
+            {NAV.map((n) => (
+              <NavLink key={n.to} to={n.to} end={n.end}><Icon name={n.icon} />{n.label}</NavLink>
+            ))}
+          </nav>
+        </>
+      )}
       <nav className="topnav" aria-label="Основное меню">
         {NAV.map((n) => (
           <NavLink key={n.to} to={n.to} end={n.end}><Icon name={n.icon} />{n.label}</NavLink>

@@ -63,7 +63,7 @@ td { padding: 12px; text-align: center; border-top: 1px solid var(--line); font-
 .bannerfallback { padding: 40px 24px; background: var(--ink); color: #fff; font: italic 900 48px Montserrat, sans-serif; }
 .hero { position: relative; }
 /* Девиз поверх баннера, справа. Цвет и положение правятся здесь */
-.motto { position: absolute; right: clamp(12px, 3vw, 48px); top: 50%; transform: translateY(-50%); text-align: right; color: #d60606; text-shadow: 0 2px 6px rgba(0,0,0,.65); }
+.motto { position: absolute; right: clamp(12px, 3vw, 48px); top: 50%; transform: translateY(-50%); text-align: right; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.65); }
 .motto .la { font: italic 800 clamp(14px, 2.6vw, 34px)/1.1 Montserrat, sans-serif; }
 .motto small { display: block; margin-top: 4px; font-size: clamp(10px, 1.2vw, 14px); opacity: .9; }
 
@@ -86,3 +86,34 @@ td { padding: 12px; text-align: center; border-top: 1px solid var(--line); font-
 .log li { padding: 6px 0; border-top: 1px solid var(--line); }
 .log span { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 8px; }
 .carrier { font-size: 14px; }
+
+/* Телефон: кнопка-меню и выезжающая панель слева */
+.mobilebar { display: none; position: sticky; top: 0; z-index: 20; align-items: center; gap: 12px; background: var(--ink); color: #fff; padding: 6px 10px; }
+.mobilebrand { font: italic 900 18px Montserrat, sans-serif; letter-spacing: .5px; }
+.burger, .drawerclose { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; color: #fff; cursor: pointer; border-radius: 8px; }
+.burger:focus-visible, .drawerclose:focus-visible { outline: 3px solid #ffb3b8; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 40; }
+.drawer { position: fixed; top: 0; bottom: 0; left: 0; width: min(280px, 84vw); background: var(--ink); z-index: 50; padding: 8px 0; overflow-y: auto; animation: slidein .2s ease-out; }
+.drawerclose { margin: 0 0 4px 8px; }
+.drawer a { display: flex; align-items: center; gap: 14px; padding: 13px 20px; color: #fff; text-decoration: none; font-size: 16px; }
+.drawer a.active { background: var(--red); }
+.drawer a:focus-visible { outline: 3px solid #ffb3b8; outline-offset: -3px; }
+@keyframes slidein { from { transform: translateX(-100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .drawer { animation: none; } }
+
+@media (max-width: 760px) {
+  .topnav { display: none; }
+  .mobilebar { display: flex; }
+  .side { padding: 0; }
+  .side a { padding: 12px 16px; font-size: 14px; }
+  .side .ico { width: 18px; height: 18px; }
+  .title { font-size: 30px; }
+  .sub { font-size: 16px; margin-bottom: 12px; }
+  .tabs { gap: 6px; }
+  .tabs a { padding: 6px 12px; font-size: 14px; }
+  th, td { padding: 9px 7px; font-size: 14px; }
+  .pts { font-size: 17px; }
+  .bar { gap: 6px; }
+  .demo { padding: 6px 12px; font-size: 13px; }
+}
+@media (max-width: 480px) { .motto small { display: none; } }
