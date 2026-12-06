@@ -1,0 +1,26 @@
+import type { Member, Result } from './types'
+
+export const points = (r: Result) => r.points ?? r.km
+
+export type Row = { member: Member; km: number; elevation: number; points: number }
+
+export function standings(members: Member[], results: Result[], year: number): Row[] {
+  return members
+    .map((member) => {
+      const rs = results.filter((r) => r.memberId === member.id && r.year === year)
+      return {
+        member,
+        km: rs.reduce((s, r) => s + r.km, 0),
+        elevation: rs.reduce((s, r) => s + (r.elevation ?? 0), 0),
+        points: rs.reduce((s, r) => s + points(r), 0),
+      }
+    })
+    .filter((r) => r.points > 0 || r.km > 0)
+    .sort((a, b) => b.points - a.points || b.km - a.km)
+}
+
+export const yearsOf = (results: Result[]) =>
+  [...new Set(results.map((r) => r.year))].sort((a, b) => b - a)
+
+export const fmt = (n: number) => n.toLocaleString('ru-RU')
+export const MONTHS = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек']

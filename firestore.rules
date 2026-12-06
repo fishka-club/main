@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Сайт только читает. Данные вы вносите через консоль Firebase (она правила обходит).
+    match /{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

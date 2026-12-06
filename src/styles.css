@@ -1,0 +1,70 @@
+:root {
+  --red: #e30613;
+  --ink: #1b1d1f;
+  --panel: #26292c;
+  --line: #e3e4e6;
+  --bg: #eceef0;
+  --muted: #5c6166;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Roboto, system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+a { color: var(--red); }
+
+.banner { display: flex; align-items: center; gap: 18px; padding: 14px 24px; background: linear-gradient(100deg, #fff 40%, #c9ccd0); }
+.gear { width: 64px; height: 64px; color: var(--red); flex: none; }
+.brand { font: italic 900 clamp(24px, 4vw, 40px)/0.95 Montserrat, sans-serif; text-transform: uppercase; display: flex; flex-direction: column; }
+.brand .red { color: var(--red); }
+.tagline { margin: 0 0 0 auto; font: italic 700 clamp(13px, 1.6vw, 18px) Montserrat, sans-serif; text-transform: uppercase; color: #555; max-width: 240px; }
+
+.topnav { display: flex; background: var(--ink); overflow-x: auto; }
+.topnav a { color: #fff; text-decoration: none; padding: 16px 20px; font-weight: 500; white-space: nowrap; }
+.topnav a.active { background: var(--red); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); padding-right: 30px; }
+.topnav a:focus-visible, .side a:focus-visible, select:focus-visible { outline: 3px solid #ffb3b8; outline-offset: -3px; }
+
+.demo { background: #fff3cd; padding: 8px 24px; font-size: 14px; }
+
+.layout { display: grid; grid-template-columns: 250px 1fr; min-height: 70vh; }
+.side { background: var(--panel); color: #fff; padding: 24px 0; }
+.side h2 { margin: 0 0 20px; padding: 0 22px; border-left: 4px solid var(--red); font: 800 24px Montserrat, sans-serif; }
+.side a { display: block; padding: 16px 22px; color: #d5d8db; text-decoration: none; border-top: 1px solid #3a3e42; }
+.side a.active { background: var(--red); color: #fff; }
+
+.content, .page { background: #fff; margin: 16px; padding: 24px 28px; border-radius: 10px; }
+.page { max-width: 900px; }
+.title { margin: 0; font: italic 900 clamp(34px, 6vw, 56px)/1 Montserrat, sans-serif; text-transform: uppercase; }
+.sub { margin: 4px 0 18px; padding-bottom: 14px; border-bottom: 3px solid var(--red); font: 500 22px Montserrat, sans-serif; color: var(--muted); }
+
+.tag { display: inline-block; margin: 0 0 14px; padding: 6px 34px 6px 16px; background: var(--red); color: #fff; font: italic 800 22px Montserrat, sans-serif; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.period { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: 700 14px Roboto, sans-serif; background: #fff; }
+
+.rules li { margin: 6px 0; }
+.note { color: var(--muted); margin: 0 0 8px; }
+.err { color: var(--red); }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--ink); color: #fff; padding: 12px; font-weight: 500; }
+td { padding: 12px; text-align: center; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.l { text-align: left; }
+.pts { color: var(--red); font: 700 20px Roboto, sans-serif; }
+.matrix td, .matrix th { padding: 10px 8px; font-size: 14px; white-space: nowrap; }
+.matrix .pts { font-size: 16px; }
+
+.members { columns: 2 220px; padding-left: 20px; }
+.podium { margin: 0 0 20px; }
+.podium h3 { margin: 0 0 6px; font: 800 22px Montserrat, sans-serif; }
+.podium ol { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 6px; }
+.podium li { display: flex; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); }
+.podium li:first-child { border-top: 0; }
+.podium b { margin-left: auto; color: var(--red); }
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { padding: 0; display: flex; overflow-x: auto; }
+  .side h2 { display: none; }
+  .side a { border-top: 0; white-space: nowrap; }
+  .content, .page { margin: 8px; padding: 18px 14px; }
+  .tagline { display: none; }
+}
