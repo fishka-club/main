@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
 import { useData } from '../data'
 import { Icon } from '../icons'
-import { sections, type Block } from '../content'
+import { firstTab, sections, type Block } from '../content'
 import { MONTHS, fmt, points, standings, yearsOf } from '../stats'
 import { virusStandings, virusYears } from '../virus'
 
@@ -43,14 +43,19 @@ export function SectionLayout() {
 
 const VIEWS: Record<string, Record<string, () => ReactNode>> = {
   rating: { regulation: () => <Text k="rating" f="regulation" />, table: RatingTable, months: Months, years: Years },
-  covidbike: { regulation: () => <Text k="covidbike" f="regulation" />, table: CovidTable, info: () => <Text k="covidbike" f="info" /> },
-  badges: { regulation: () => <Text k="badges" f="regulation" />, table: BadgesTable, info: () => <Text k="badges" f="info" /> },
+  covidbike: { regulation: () => <Text k="covidbike" f="regulation" />, table: CovidTable },
+  badges: { info: () => <Text k="badges" f="info" /> },
+}
+
+export function SectionIndex() {
+  const { section = '' } = useParams()
+  return <Navigate to={firstTab(section)} replace />
 }
 
 export function TabPage() {
   const { section = '', tab = '' } = useParams()
   const View = VIEWS[section]?.[tab]
-  if (!View) return <Navigate to={`/zachety/${section}/regulation`} replace />
+  if (!View) return <Navigate to={`/zachety/${section}/${firstTab(section)}`} replace />
   return <View />
 }
 
@@ -209,30 +214,3 @@ function CovidTable() {
   )
 }
 
-function BadgesTable() {
-  const { members, badges } = useData()
-  const rows = members
-    .map((m) => ({ m, list: badges.filter((b) => b.memberId === m.id).map((b) => b.badge) }))
-    .filter((r) => r.list.length)
-    .sort((a, b) => b.list.length - a.list.length || a.m.name.localeCompare(b.m.name, 'ru'))
-  return (
-    <Status>
-      {rows.length === 0 ? <p>Значки пока никому не выданы.</p> : (
-        <div className="scroll">
-          <table>
-            <thead><tr><th className="l">Участник</th><th className="l">Значки</th><th>Всего</th></tr></thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.m.id}>
-                  <td className="l">{r.m.name}</td>
-                  <td className="l">{r.list.map((b, i) => <span key={i} className="chip">{b}</span>)}</td>
-                  <td className="pts">{r.list.length}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </Status>
-  )
-}
