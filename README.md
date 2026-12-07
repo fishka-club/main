@@ -6,13 +6,16 @@ React + Vite + TypeScript, данные в Firebase Firestore, хостинг н
 Положите свою картинку в `public/banner.jpg` (рекомендуется 1600 × 300 px) — она показывается вверху сайта.
 Девиз и его перевод — в `src/content.ts` (`MOTTO`, `MOTTO_RU`).
 
+## Мероприятия
+Выезды и календарь гонок — `src/events.ts` (ссылка на группу клуба — поле `groupUrl`).
+
 ## Разделы «Зачеты»
 Тексты регламентов и информации — `src/content.ts`. Новый подраздел = новый объект в массиве `sections`
 и функции отображения в `VIEWS` (`src/pages/Zachety.tsx`).
 
 - Клубный рейтинг: Регламент, Таблица, По месяцам, Итоги года
-- Covidbike: Регламент, Таблица, Как считаются дни
-- Значки: Регламент, Таблица, Информация
+- Covidbike: Регламент, Таблица
+- Значки: Информация
 
 ## Firebase (данные вносите в консоли)
 Правила — `firestore.rules` (сайт только читает).
@@ -23,7 +26,6 @@ React + Vite + TypeScript, данные в Firebase Firestore, хостинг н
 | `monthlyResults` | `memberId`, `year`, `month` (1–12), `km`, `elevation` (необяз.), `points` (необяз., иначе = км) |
 | `virusTransfers` | `date` (строка `2026-03-15`), `from` (id участника, пусто для первой выдачи), `to` (id участника) |
 | `virusVaccines` | `memberId`, `date` (строка), `days` (число) |
-| `badgeAwards` | `memberId`, `badge` (название), `date` (необяз.) |
 
 `memberId`, `from`, `to` — это id документа из `members`.
 Правила подсчёта Covidbike — в комментарии в начале `src/virus.ts`.
