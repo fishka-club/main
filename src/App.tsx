@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Home, Members, Soon } from './pages/Basic'
-import { SectionLayout, TabPage, Zachety } from './pages/Zachety'
+import { Events } from './pages/Events'
+import { SectionIndex, SectionLayout, TabPage, Zachety } from './pages/Zachety'
 import { useData } from './data'
 import { Icon, type IconName } from './icons'
 import { MOTTO, MOTTO_RU } from './content'
@@ -79,12 +80,13 @@ export default function App() {
         <Route path="/zachety" element={<Zachety />}>
           <Route index element={<Navigate to="rating" replace />} />
           <Route path=":section" element={<SectionLayout />}>
-            <Route index element={<Navigate to="regulation" replace />} />
+            <Route index element={<SectionIndex />} />
             <Route path=":tab" element={<TabPage />} />
           </Route>
         </Route>
+        <Route path="/events" element={<Events />} />
         <Route path="/members" element={<Members />} />
-        {['events', 'gallery', 'awards', 'about', 'contacts'].map((p) => (
+        {['gallery', 'awards', 'about', 'contacts'].map((p) => (
           <Route key={p} path={`/${p}`} element={<Soon />} />
         ))}
         <Route path="*" element={<Navigate to="/" replace />} />

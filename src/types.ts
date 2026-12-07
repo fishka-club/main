@@ -16,5 +16,3 @@ export type Transfer = { date: string; from?: string | null; to: string } // dat
 // virusVaccines: вакцина участнику на N дней
 export type Vaccine = { memberId: string; date: string; days: number }
 
-// badgeAwards: выданные клубные значки
-export type BadgeAward = { memberId: string; badge: string; date?: string }
