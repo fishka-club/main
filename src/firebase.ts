@@ -9,4 +9,5 @@ const cfg = {
 }
 
 // Без настроек Firebase сайт работает на демо-данных
-export const db = cfg.apiKey ? getFirestore(initializeApp(cfg)) : null
+export const app = cfg.apiKey ? initializeApp(cfg) : null
+export const db = app ? getFirestore(app) : null

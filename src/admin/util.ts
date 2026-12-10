@@ -1,0 +1,5 @@
+export const newId = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4)
+export const dm = (iso: string) => iso.slice(8, 10) + '.' + iso.slice(5, 7)
+export const dmy = (iso: string) => dm(iso) + '.' + iso.slice(0, 4)
+export const num = (x: number) => String(Math.round(x * 100) / 100).replace('.', ',')
+export const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, 'ru')

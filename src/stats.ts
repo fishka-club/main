@@ -10,8 +10,8 @@ export function standings(members: Member[], results: Result[], year: number): R
       const rs = results.filter((r) => r.memberId === member.id && r.year === year)
       return {
         member,
-        km: rs.reduce((s, r) => s + r.km, 0),
-        elevation: rs.reduce((s, r) => s + (r.elevation ?? 0), 0),
+        km: rs.reduce((s, r) => s + (r.contestKm ?? r.km), 0), // в рейтинге только зачётные поездки
+        elevation: rs.reduce((s, r) => s + (r.contestElevation ?? r.elevation ?? 0), 0),
         points: rs.reduce((s, r) => s + points(r), 0),
       }
     })

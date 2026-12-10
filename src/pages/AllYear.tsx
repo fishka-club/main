@@ -1,0 +1,67 @@
+import { Fragment, useState } from 'react'
+import { useData } from '../data'
+import { Status } from '../ui'
+
+const MONTH_NAMES = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь']
+const DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] // февраль с 29: бонусная дата
+
+const dmy = (iso: string) => iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' + iso.slice(0, 4)
+
+function Calendar({ dates, bonus }: { dates: string[]; bonus: boolean }) {
+  const closed = new Set(dates)
+  return (
+    <div className="cal">
+      {MONTH_NAMES.map((name, mi) => (
+        <div key={name} className="calm">
+          <b>{name}</b>
+          <div className="calg">
+            {Array.from({ length: DAYS[mi] }, (_, di) => {
+              const d = di + 1
+              const isBonus = mi === 1 && d === 29
+              const key = `${String(mi + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+              const on = isBonus ? bonus : closed.has(key)
+              return <span key={d} className={`cd${on ? ' on' : ''}${isBonus ? ' bonus' : ''}`} title={isBonus ? 'Бонусная дата' : undefined}>{d}</span>
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function AllYearTable() {
+  const { members, allYear } = useData()
+  const [open, setOpen] = useState<string | null>(null)
+  const rows = members
+    .filter((m) => m.active)
+    .map((m) => ({ m, p: allYear.find((a) => a.memberId === m.id) }))
+    .sort((a, b) => (b.p?.count ?? 0) - (a.p?.count ?? 0) || a.m.name.localeCompare(b.m.name, 'ru'))
+  return (
+    <Status>
+      <p className="note">Нажмите на имя, чтобы увидеть календарь. Закрытые даты зачёркнуты. Таблица обновляется раз в неделю.</p>
+      <div className="scroll">
+        <table>
+          <thead><tr><th>#</th><th className="l">Участник</th><th>Закрыто</th><th>Осталось</th><th className="l">Статус</th></tr></thead>
+          <tbody>
+            {rows.map(({ m, p }, i) => (
+              <Fragment key={m.id}>
+                <tr>
+                  <td>{i + 1}</td>
+                  <td className="l">
+                    <button type="button" className="linkbtn" aria-expanded={open === m.id} onClick={() => setOpen(open === m.id ? null : m.id)}>{m.name}</button>
+                  </td>
+                  <td className="pts">{p?.count ?? 0} <small>из 365</small></td>
+                  <td>{p?.remaining ?? 365}</td>
+                  <td className="l">{p?.completedAt ? `Завершил ${dmy(p.completedAt)}` : ''}</td>
+                </tr>
+                {open === m.id && (
+                  <tr><td colSpan={5}><Calendar dates={p?.dates ?? []} bonus={!!p?.bonus} /></td></tr>
+                )}
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Status>
+  )
+}

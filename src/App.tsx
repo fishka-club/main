@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Home, Members, Soon } from './pages/Basic'
+import { Awards } from './pages/Awards'
 import { Events } from './pages/Events'
 import { Stats } from './pages/Stats'
 import { SectionIndex, SectionLayout, TabPage, Zachety } from './pages/Zachety'
@@ -27,6 +28,8 @@ function Banner() {
     ? <img className="bannerimg" src={`${import.meta.env.BASE_URL}banner.jpg`} alt="FISHKA" onError={() => setOk(false)} />
     : <div className="bannerfallback">FISHKA</div>
 }
+
+const Admin = lazy(() => import('./admin/AdminApp'))
 
 export default function App() {
   const { demo } = useData()
@@ -89,7 +92,9 @@ export default function App() {
         <Route path="/stats" element={<Stats />} />
         <Route path="/events" element={<Events />} />
         <Route path="/members" element={<Members />} />
-        {['gallery', 'awards', 'about', 'contacts'].map((p) => (
+        <Route path="/awards" element={<Awards />} />
+        <Route path="/admin/*" element={<Suspense fallback={<main className="page">Загрузка…</main>}><Admin /></Suspense>} />
+        {['gallery', 'about', 'contacts'].map((p) => (
           <Route key={p} path={`/${p}`} element={<Soon />} />
         ))}
         <Route path="*" element={<Navigate to="/" replace />} />

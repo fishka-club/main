@@ -4,7 +4,7 @@ import { useData } from '../data'
 import { Icon } from '../icons'
 import { firstTab, sections, type Block } from '../content'
 import { MONTHS, fmt, points, standings, yearsOf } from '../stats'
-import { virusStandings, virusYears } from '../virus'
+import { AllYearTable } from './AllYear'
 import { Status, useYear } from '../ui'
 import { badgeGroups, badgeImageUrl, badgeIntro, badgeList, secretBadges } from '../badges'
 
@@ -47,6 +47,7 @@ const VIEWS: Record<string, Record<string, () => ReactNode>> = {
   rating: { table: RatingTable, months: Months, years: Years, regulation: () => <Text k="rating" f="regulation" /> },
   covidbike: { table: CovidTable, regulation: () => <Text k="covidbike" f="regulation" /> },
   badges: { info: BadgesInfo, done: BadgesDone, regulation: () => <Text k="badges" f="regulation" /> },
+  allyear: { table: AllYearTable, regulation: () => <Text k="allyear" f="regulation" /> },
 }
 
 export function SectionIndex() {
@@ -69,6 +70,16 @@ function Text({ k, f }: { k: string; f: 'regulation' | 'info' }) {
         if (typeof b === 'string') return <p key={i}>{b}</p>
         if (Array.isArray(b)) return <ul key={i}>{b.map((x) => <li key={x}>{x}</li>)}</ul>
         if ('ol' in b) return <ol key={i}>{b.ol.map((x) => <li key={x}>{x}</li>)}</ol>
+        if ('table' in b) {
+          return (
+            <div key={i} className="scroll tbl">
+              <table>
+                <thead><tr>{b.table.head.map((h, j) => <th key={j} className="l">{h}</th>)}</tr></thead>
+                <tbody>{b.table.rows.map((row, j) => <tr key={j}>{row.map((c, k) => <td key={k} className="l">{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          )
+        }
         return <h3 key={i} className="h3">{b.h}</h3>
       })}
     </div>
@@ -156,48 +167,37 @@ function Years() {
   )
 }
 
-const dm = (iso: string) => iso.slice(8, 10) + '.' + iso.slice(5, 7)
-
 function CovidTable() {
-  const { members, transfers, vaccines } = useData()
-  const { year, select } = useYear(virusYears(transfers))
-  const rows = virusStandings(members, transfers, vaccines, year)
-  const name = (id?: string | null) => members.find((m) => m.id === id)?.name ?? '—'
-  const log = transfers.filter((t) => t.date.startsWith(String(year))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10)
-  const carriers = rows.filter((r) => r.carrier).map((r) => r.member.name)
+  const { members, virus } = useData()
+  const rows = members
+    .filter((m) => virus?.rows[m.id])
+    .map((m) => ({ m, ...virus!.rows[m.id] }))
+    .sort((a, b) => a.days - b.days || a.m.name.localeCompare(b.m.name, 'ru'))
+  const when = virus?.publishedAt ? new Date(virus.publishedAt).toLocaleDateString('ru-RU') : null
   return (
-    <>
-      <div className="bar">{select}{carriers.length > 0 && <span className="carrier">Сейчас значок у: <b>{carriers.join(', ')}</b></span>}</div>
-      <Status>
-        {rows.length === 0 ? <p>В этом сезоне значок ещё не выдавали.</p> : (
-          <div className="scroll">
-            <table>
-              <thead><tr><th>#</th><th className="l">Участник</th><th>Дней болел</th><th>Заразил</th><th>Макс. здоров, дн</th><th>Вакцин</th></tr></thead>
-              <tbody>
-                {rows.map((r, i) => (
-                  <tr key={r.member.id}>
-                    <td>{i + 1}</td>
-                    <td className="l">{r.member.name}{r.carrier && ' 🦠'}</td>
-                    <td className="pts">{r.sickDays}</td><td>{r.infected}</td><td>{r.maxHealthy}</td><td>{r.vaccines}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-        {log.length > 0 && (
-          <>
-            <h3 className="h3">Последние передачи</h3>
-            <ul className="log">
-              {log.map((t, i) => <li key={i}><span>{dm(t.date)}</span> {t.from ? name(t.from) : 'выдача значка'} → <b>{name(t.to)}</b></li>)}
-            </ul>
-          </>
-        )}
-      </Status>
-    </>
+    <Status>
+      <p className="note">
+        В таблице только закрытые периоды болезни: дни тех, кто уже передал значок. Кто болен сейчас, не раскрывается, пока значок не передан дальше.
+        {when && ` Обновлено ${when}.`}
+      </p>
+      {rows.length === 0 ? <p>Пока никто не передал значок дальше.</p> : (
+        <div className="scroll">
+          <table>
+            <thead><tr><th>#</th><th className="l">Участник</th><th>Дней болел</th><th>Заразил</th><th>Вакцин</th></tr></thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={r.m.id}>
+                  <td>{i + 1}</td><td className="l">{r.m.name}</td>
+                  <td className="pts">{r.days}</td><td>{r.given}</td><td>{r.vaccines}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </Status>
   )
 }
-
 
 function BadgeImg({ name }: { name: string }) {
   const [ok, setOk] = useState(true)

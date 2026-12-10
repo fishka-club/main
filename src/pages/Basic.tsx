@@ -7,7 +7,7 @@ export function Home() {
       <h1 className="title">FISHKA</h1>
       <p className="sub">Велоклуб</p>
       <p>
-        Зачеты клуба: <Link to="/zachety/rating/table">клубный рейтинг</Link> обновляется каждый месяц, а в <Link to="/zachety/covidbike/table">Covidbike</Link> идёт игра на весь сезон.
+        Зачеты клуба: <Link to="/zachety/rating/table">клубный рейтинг</Link> обновляется каждую неделю, в <Link to="/zachety/covidbike/table">Covidbike</Link> идёт секретная эпидемия, за <Link to="/zachety/badges/info">значки</Link> можно получить очки, а в <Link to="/zachety/allyear/table">All year ride</Link> нужно закрыть все 365 дат года.
       </p>
     </main>
   )

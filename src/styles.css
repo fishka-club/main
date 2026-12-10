@@ -178,3 +178,42 @@ td { padding: 12px; text-align: center; border-top: 1px solid var(--line); font-
 .secret h3 { color: var(--muted); }
 .text ol, .text ul { padding-left: 22px; }
 .text ol li { margin: 6px 0; }
+
+/* Регламенты: таблицы в тексте */
+.tbl { margin: 10px 0 18px; }
+.tbl th, .tbl td { text-align: left; padding: 9px 12px; font-size: 14px; }
+small { color: var(--muted); font-weight: 400; font-size: 12px; }
+
+/* All year ride: календарь */
+.linkbtn { background: none; border: 0; padding: 0; color: var(--red); font: 700 16px Roboto, sans-serif; cursor: pointer; text-decoration: underline; }
+.cal { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; text-align: left; padding: 6px 4px; }
+.calm b { display: block; margin-bottom: 4px; font: 700 14px Montserrat, sans-serif; }
+.calg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cd { text-align: center; font-size: 12px; padding: 3px 0; border-radius: 4px; background: var(--bg); }
+.cd.on { text-decoration: line-through; color: var(--muted); background: #fff; border: 1px solid var(--line); }
+.cd.bonus { font-style: italic; opacity: .8; }
+
+/* Админка */
+.adm { max-width: 1100px; }
+.adm h2 { margin: 24px 0 8px; font: 800 20px Montserrat, sans-serif; }
+.adm .fg { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 10px 0; }
+.adm label.f { display: block; font-size: 12px; color: var(--muted); }
+.adm label.f input, .adm label.f select { display: block; width: 100%; margin-top: 2px; }
+.adm input[type=text], .adm input[type=number], .adm input[type=date], .adm input[type=time], .adm input[type=email], .adm input[type=password], .adm textarea {
+  padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: 500 14px Roboto, sans-serif; background: #fff;
+}
+.adm textarea { width: 100%; min-height: 110px; font: 12px/1.4 ui-monospace, monospace; }
+.adm .ck { display: inline-flex; align-items: center; gap: 6px; margin: 0 16px 6px 0; font-size: 14px; }
+.adm button, .btn { padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font: 500 14px Roboto, sans-serif; cursor: pointer; }
+.adm button.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.adm button:disabled { opacity: .5; cursor: default; }
+.adm .hint { padding: 8px 12px; border-radius: 6px; font-size: 13px; margin: 8px 0; }
+.adm .hint.ok { background: #e1f3e8; color: #17653a; }
+.adm .hint.warn { background: #fcefcf; color: #7a5200; }
+.adm .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.adm .scroll td, .adm .scroll th { padding: 8px 10px; font-size: 13px; white-space: nowrap; }
+.adm .scroll td.l { white-space: normal; }
+.adm .nt { position: sticky; top: 0; z-index: 30; background: #e1f3e8; color: #17653a; border: 1px solid #b7dfc6; border-radius: 8px; padding: 10px 14px; margin: 0 0 14px; }
+.adm .nt div { margin-top: 6px; }
+.adm .tabs button { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 500; cursor: pointer; }
+.adm .tabs button.active { background: var(--red); border-color: var(--red); color: #fff; }
