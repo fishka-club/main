@@ -1,10 +1,30 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Сайт только читает. Данные вы вносите через консоль Firebase (она правила обходит).
-    match /{document=**} {
-      allow read: if true;
-      allow write: if false;
+    // Администратор: пользователь, для которого вручную создан документ admins/<uid> (в консоли Firebase).
+    function isAdmin() {
+      return request.auth != null &&
+             exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
+
+    // Публичные данные сайта: читать можно всем, писать только администраторам
+    match /members/{id}        { allow read: if true; allow write: if isAdmin(); }
+    match /monthlyResults/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /raceResults/{id}    { allow read: if true; allow write: if isAdmin(); }
+    match /badgeAwards/{id}    { allow read: if true; allow write: if isAdmin(); }
+    match /allYear/{id}        { allow read: if true; allow write: if isAdmin(); }
+    match /virusPublic/{id}    { allow read: if true; allow write: if isAdmin(); }
+
+    // Только администраторам. Журнал Covidbike секретный: носитель известен только императору.
+    match /rides/{id}            { allow read, write: if isAdmin(); }
+    match /virusTransfers/{id}   { allow read, write: if isAdmin(); }
+    match /virusVaccines/{id}    { allow read, write: if isAdmin(); }
+    match /badgeDismissals/{id}  { allow read, write: if isAdmin(); }
+    match /settings/{id}         { allow read, write: if isAdmin(); }
+
+    // Проверка «я администратор?»; документы admins создаются только вручную
+    match /admins/{uid} { allow read: if request.auth != null && request.auth.uid == uid; allow write: if false; }
+
+    match /{document=**} { allow read, write: if false; }
   }
 }
