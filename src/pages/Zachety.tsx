@@ -5,6 +5,8 @@ import { Icon } from '../icons'
 import { firstTab, sections, type Block } from '../content'
 import { MONTHS, fmt, points, standings, yearsOf } from '../stats'
 import { virusStandings, virusYears } from '../virus'
+import { Status, useYear } from '../ui'
+import { badgeGroups, badgeImageUrl, badgeIntro, badgeList, secretBadges } from '../badges'
 
 export function Zachety() {
   const { pathname } = useLocation()
@@ -42,9 +44,9 @@ export function SectionLayout() {
 }
 
 const VIEWS: Record<string, Record<string, () => ReactNode>> = {
-  rating: { regulation: () => <Text k="rating" f="regulation" />, table: RatingTable, months: Months, years: Years },
-  covidbike: { regulation: () => <Text k="covidbike" f="regulation" />, table: CovidTable },
-  badges: { info: () => <Text k="badges" f="info" /> },
+  rating: { table: RatingTable, months: Months, years: Years, regulation: () => <Text k="rating" f="regulation" /> },
+  covidbike: { table: CovidTable, regulation: () => <Text k="covidbike" f="regulation" /> },
+  badges: { info: BadgesInfo, done: BadgesDone, regulation: () => <Text k="badges" f="regulation" /> },
 }
 
 export function SectionIndex() {
@@ -63,32 +65,14 @@ function Text({ k, f }: { k: string; f: 'regulation' | 'info' }) {
   const blocks: Block[] = sections.find((s) => s.key === k)![f]
   return (
     <div className="text">
-      {blocks.map((b, i) => Array.isArray(b)
-        ? <ul key={i}>{b.map((x) => <li key={x}>{x}</li>)}</ul>
-        : <p key={i}>{b}</p>)}
+      {blocks.map((b, i) => {
+        if (typeof b === 'string') return <p key={i}>{b}</p>
+        if (Array.isArray(b)) return <ul key={i}>{b.map((x) => <li key={x}>{x}</li>)}</ul>
+        if ('ol' in b) return <ol key={i}>{b.ol.map((x) => <li key={x}>{x}</li>)}</ol>
+        return <h3 key={i} className="h3">{b.h}</h3>
+      })}
     </div>
   )
-}
-
-function useYear(years: number[]) {
-  const [picked, setPicked] = useState<number | null>(null)
-  const year = picked ?? years[0] ?? new Date().getFullYear()
-  const select = (
-    <label className="period">
-      Период:
-      <select value={year} onChange={(e) => setPicked(Number(e.target.value))}>
-        {(years.length ? years : [year]).map((y) => <option key={y} value={y}>Январь – Декабрь {y}</option>)}
-      </select>
-    </label>
-  )
-  return { year, select }
-}
-
-function Status({ children }: { children?: ReactNode }) {
-  const { loading, error } = useData()
-  if (loading) return <p>Загрузка…</p>
-  if (error) return <p className="err">Не удалось загрузить данные: {error}</p>
-  return <>{children}</>
 }
 
 const MEDAL = ['🥇', '🥈', '🥉']
@@ -214,3 +198,82 @@ function CovidTable() {
   )
 }
 
+
+function BadgeImg({ name }: { name: string }) {
+  const [ok, setOk] = useState(true)
+  return (
+    <div className="bimg">
+      {ok ? <img src={badgeImageUrl(name)} alt={name} loading="lazy" onError={() => setOk(false)} /> : <Icon name="shield" />}
+    </div>
+  )
+}
+
+function BadgesInfo() {
+  return (
+    <>
+      <p className="text intro">{badgeIntro}</p>
+      {badgeGroups.map((g) => (
+        <section key={g.title}>
+          <h3 className="h3">{g.title}</h3>
+          <ul className="badges">
+            {g.badges.map((b) => (
+              <li key={b.name}>
+                <BadgeImg name={b.name} />
+                <div>
+                  <h3>{b.name}</h3>
+                  <span className={`cat${b.category === 'Элита' ? ' elite' : ''}`}>{b.category}</span>
+                  <p>{b.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <section>
+        <h3 className="h3">Top secret</h3>
+        <ul className="badges">
+          {Array.from({ length: secretBadges }, (_, i) => (
+            <li key={i} className="secret">
+              <div className="bimg"><span>?</span></div>
+              <div><h3>Секретно</h3><p>Условия скрыты.</p></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  )
+}
+
+const surname = (full: string) => full.trim().split(/\s+/)[0]
+
+function BadgesDone() {
+  const { members, badges } = useData()
+  const names = [...badgeList.map((b) => b.name), ...new Set(badges.map((a) => a.badge).filter((n) => !badgeList.some((b) => b.name === n)))]
+  const who = (badge: string) => [...new Set(
+    badges.filter((a) => a.badge === badge)
+      .map((a) => members.find((m) => m.id === a.memberId)?.name).filter(Boolean).map((n) => surname(n!)),
+  )].sort((a, b) => a.localeCompare(b, 'ru'))
+  return (
+    <Status>
+      {names.length === 0 ? <p>Значки пока не добавлены.</p> : (
+        <div className="scroll">
+          <table>
+            <thead><tr><th className="l">Значок</th><th className="l">Выполнили</th><th>Всего</th></tr></thead>
+            <tbody>
+              {names.map((n) => {
+                const w = who(n)
+                return (
+                  <tr key={n}>
+                    <td className="l"><span className="bname"><BadgeImg name={n} />{n}</span></td>
+                    <td className="l">{w.length ? w.map((x) => <span key={x} className="chip">{x}</span>) : '—'}</td>
+                    <td className="pts">{w.length}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </Status>
+  )
+}
