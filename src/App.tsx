@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Home, Members, Soon } from './pages/Basic'
 import { Events } from './pages/Events'
+import { Stats } from './pages/Stats'
 import { SectionIndex, SectionLayout, TabPage, Zachety } from './pages/Zachety'
 import { useData } from './data'
 import { Icon, type IconName } from './icons'
@@ -10,6 +11,7 @@ import { MOTTO, MOTTO_RU } from './content'
 const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
   { to: '/', label: 'Главная', icon: 'home', end: true },
   { to: '/zachety', label: 'Зачеты', icon: 'trophy' },
+  { to: '/stats', label: 'Статистика клуба', icon: 'chart' },
   { to: '/events', label: 'Мероприятия', icon: 'calendar' },
   { to: '/gallery', label: 'Галерея', icon: 'image' },
   { to: '/members', label: 'Участники', icon: 'group' },
@@ -84,6 +86,7 @@ export default function App() {
             <Route path=":tab" element={<TabPage />} />
           </Route>
         </Route>
+        <Route path="/stats" element={<Stats />} />
         <Route path="/events" element={<Events />} />
         <Route path="/members" element={<Members />} />
         {['gallery', 'awards', 'about', 'contacts'].map((p) => (

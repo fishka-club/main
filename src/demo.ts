@@ -1,4 +1,4 @@
-import type { Member, Result, Transfer, Vaccine } from './types'
+import type { BadgeAward, Member, Result, Transfer, Vaccine } from './types'
 
 const names = ['Иванов Иван', 'Петров Сергей', 'Сидоров Алексей', 'Кузнецов Дмитрий', 'Васильев Андрей']
 const year = new Date().getFullYear()
@@ -19,3 +19,6 @@ export const demoTransfers: Transfer[] = [
   { date: `${year}-06-25`, from: 'm3', to: 'm0' },
 ]
 export const demoVaccines: Vaccine[] = [{ memberId: 'm1', date: `${year}-04-20`, days: 5 }]
+export const demoBadges: BadgeAward[] = [
+  { memberId: 'm0', badge: 'CLUB 100' }, { memberId: 'm1', badge: 'CLUB 100' }, { memberId: 'm2', badge: '1000 UP' },
+]
