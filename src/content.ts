@@ -18,8 +18,10 @@ export type Section = {
   info: Block[]
 }
 
-export const MOTTO = 'Carpe viam, carpe diem'
-export const MOTTO_RU = 'Лови дорогу, лови день'
+// Надписи на баннере (рядом с логотипом public/club_fishka.png): девиз белым, название клуба красным
+export const MOTTO = 'Carpe diem, carpe viam'
+export const MOTTO_RU = 'Лови день, лови дорогу'
+export const CLUB_TITLE = 'ВЕЛОКЛУБ ФИШКА'
 
 export const sections: Section[] = [
   {

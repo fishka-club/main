@@ -22,5 +22,10 @@ export function standings(members: Member[], results: Result[], year: number): R
 export const yearsOf = (results: Result[]) =>
   [...new Set(results.map((r) => r.year))].sort((a, b) => b - a)
 
+// Клубный рейтинг идёт с 2027 года (регламент 2027); до этого очков нет, только общая статистика.
+export const RATING_START = 2027
+export const ratingYears = (results: Result[]) =>
+  [...new Set([RATING_START, ...yearsOf(results).filter((y) => y >= RATING_START)])].sort((a, b) => b - a)
+
 export const fmt = (n: number) => n.toLocaleString('ru-RU')
 export const MONTHS = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек']

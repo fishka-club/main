@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Home, Members, Soon } from './pages/Basic'
 import { Awards } from './pages/Awards'
 import { Events } from './pages/Events'
@@ -7,7 +7,9 @@ import { Stats } from './pages/Stats'
 import { SectionIndex, SectionLayout, TabPage, Zachety } from './pages/Zachety'
 import { useData } from './data'
 import { Icon, type IconName } from './icons'
-import { MOTTO, MOTTO_RU } from './content'
+import { CLUB_TITLE, MOTTO } from './content'
+import { app } from './firebase'
+import { ADMIN_FLAG_EVENT, readAdminFlag, setAdminFlag } from './adminFlag'
 
 const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
   { to: '/', label: 'Главная', icon: 'home', end: true },
@@ -21,12 +23,49 @@ const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
   { to: '/contacts', label: 'Контакты', icon: 'mail' },
 ]
 
-// Баннер: положите свою картинку в public/banner.jpg (рекомендуется 1600 × 300 px)
+// Баннер: картинка public/banner.jpg (рекомендуется 1600 × 300 px), поверх неё слева логотип public/club_fishka.png
+// на всю высоту баннера, правее внизу девиз (белый) и название клуба (красный). Цвета и размеры: src/styles.css, блок «Баннер».
 function Banner() {
-  const [ok, setOk] = useState(true)
-  return ok
-    ? <img className="bannerimg" src={`${import.meta.env.BASE_URL}banner.jpg`} alt="FISHKA" onError={() => setOk(false)} />
-    : <div className="bannerfallback">FISHKA</div>
+  const [bg, setBg] = useState(true)
+  const [logo, setLogo] = useState(true)
+  const base = import.meta.env.BASE_URL
+  return (
+    <>
+      {bg
+        ? <img className="bannerimg" src={`${base}banner.jpg`} alt="" onError={() => setBg(false)} />
+        : <div className="bannerfallback" />}
+      <div className="heroover">
+        {logo && <img className="herologo" src={`${base}club_fishka.png`} alt="Велоклуб Фишка" onError={() => setLogo(false)} />}
+        <div className="herotext">
+          <span className="motto1">{MOTTO}</span>
+          <span className="motto2">{CLUB_TITLE}</span>
+        </div>
+      </div>
+    </>
+  )
+}
+
+// Вкладка «Админка» появляется в конце меню, когда в этом браузере выполнен вход.
+// firebase/auth подгружается только если флаг входа стоит, обычные посетители его не скачивают.
+function useAdminTab(): boolean {
+  const [flag, setFlag] = useState(readAdminFlag)
+  const [signedIn, setSignedIn] = useState(false)
+  useEffect(() => {
+    const f = () => setFlag(readAdminFlag())
+    window.addEventListener(ADMIN_FLAG_EVENT, f)
+    return () => window.removeEventListener(ADMIN_FLAG_EVENT, f)
+  }, [])
+  useEffect(() => {
+    if (!flag || !app) { setSignedIn(false); return }
+    let dead = false
+    let off = () => {}
+    Promise.all([import('firebase/auth'), import('./admin/auth')]).then(([fa, a]) => {
+      if (dead || !a.auth) return
+      off = fa.onAuthStateChanged(a.auth, (u) => { setSignedIn(!!u); if (!u) setAdminFlag(false) })
+    })
+    return () => { dead = true; off() }
+  }, [flag])
+  return signedIn
 }
 
 const Admin = lazy(() => import('./admin/AdminApp'))
@@ -35,6 +74,8 @@ export default function App() {
   const { demo } = useData()
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const isAdmin = useAdminTab()
+  const nav = isAdmin ? [...NAV, { to: '/admin', label: 'Админка', icon: 'lock' as IconName }] : NAV
 
   // меню закрывается при переходе, по Esc; пока оно открыто, страница под ним не прокручивается
   useEffect(() => setOpen(false), [pathname])
@@ -50,10 +91,6 @@ export default function App() {
     <>
       <header className="hero">
         <Banner />
-        <div className="motto">
-          <span className="la">{MOTTO}</span>
-          <small>({MOTTO_RU})</small>
-        </div>
       </header>
       <div className="mobilebar">
         <button type="button" className="burger" aria-label="Меню" aria-expanded={open} onClick={() => setOpen(true)}>
@@ -68,14 +105,14 @@ export default function App() {
             <button type="button" className="drawerclose" aria-label="Закрыть меню" onClick={() => setOpen(false)}>
               <Icon name="close" />
             </button>
-            {NAV.map((n) => (
+            {nav.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.end}><Icon name={n.icon} />{n.label}</NavLink>
             ))}
           </nav>
         </>
       )}
       <nav className="topnav" aria-label="Основное меню">
-        {NAV.map((n) => (
+        {nav.map((n) => (
           <NavLink key={n.to} to={n.to} end={n.end}><Icon name={n.icon} />{n.label}</NavLink>
         ))}
       </nav>
@@ -99,6 +136,9 @@ export default function App() {
         ))}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      {!isAdmin && (
+        <footer className="foot"><Link to="/admin">Вход для администраторов</Link></footer>
+      )}
     </>
   )
 }

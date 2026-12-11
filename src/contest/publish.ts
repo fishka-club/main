@@ -1,6 +1,6 @@
 import { Member, Ride } from './types';
 import { AwardedBadge } from './badges';
-import { ContestResult, counted } from './rules';
+import { ContestResult, RULES, counted } from './rules';
 import { addDays, round1 } from './dates';
 
 /** Документ monthlyResults для сайта. km и elevation: общая статистика (все поездки), contest*: только зачётные. */
@@ -36,7 +36,7 @@ export function buildMonthlyResults(members: Member[], rides: Ride[], badges: Aw
       if (total) get(m.id, +sunday.slice(0, 4), +sunday.slice(5, 7)).points += total;
     }
   }
-  for (const b of badges) if (ids.has(b.memberId) && b.points) get(b.memberId, +b.date.slice(0, 4), +b.date.slice(5, 7)).points += b.points;
+  for (const b of badges) if (ids.has(b.memberId) && b.points && +b.date.slice(0, 4) >= RULES.startYear) get(b.memberId, +b.date.slice(0, 4), +b.date.slice(5, 7)).points += b.points;
   return [...map.values()].map(r => ({
     ...r, km: round1(r.km), contestKm: round1(r.contestKm), points: round1(r.points),
   }));

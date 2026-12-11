@@ -20,6 +20,9 @@ export const BADGES: BadgeInfo[] = [
   { key: 'CRAZY', group: 'Особые', level: 'Элита', condition: '200 км и 2000 м набора за 1 поездку' },
   { key: 'CENTURY CLUB', group: 'Особые', level: 'Сложный', condition: '10 заездов по 100 км' },
   { key: 'EXPLORER', group: 'Особые', level: 'Базовый', condition: '20 населённых пунктов (вручную)', manual: true },
+  { key: 'TOPSECRET1', group: 'Секретные', level: 'Секретный', condition: 'условия скрыты (вручную)', manual: true },
+  { key: 'TOPSECRET2', group: 'Секретные', level: 'Секретный', condition: 'условия скрыты (вручную)', manual: true },
+  { key: 'TOPSECRET3', group: 'Секретные', level: 'Секретный', condition: 'условия скрыты (вручную)', manual: true },
 ];
 
 /** Очки за значок по уровню (регламент 2027, п. 4.1). Руководитель может изменить при подтверждении. */

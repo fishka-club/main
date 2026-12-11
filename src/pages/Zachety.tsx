@@ -3,10 +3,10 @@ import { NavLink, Navigate, Outlet, useLocation, useParams } from 'react-router-
 import { useData } from '../data'
 import { Icon } from '../icons'
 import { firstTab, sections, type Block } from '../content'
-import { MONTHS, fmt, points, standings, yearsOf } from '../stats'
+import { MONTHS, fmt, points, ratingYears, standings } from '../stats'
 import { AllYearTable } from './AllYear'
 import { Status, useYear } from '../ui'
-import { badgeGroups, badgeImageUrl, badgeIntro, badgeList, secretBadges } from '../badges'
+import { badgeGroups, badgeImageUrl, badgeIntro, badgeList, secretBadgeNames, secretGroupTitle } from '../badges'
 
 export function Zachety() {
   const { pathname } = useLocation()
@@ -90,7 +90,7 @@ const MEDAL = ['🥇', '🥈', '🥉']
 
 function RatingTable() {
   const { members, results } = useData()
-  const { year, select } = useYear(yearsOf(results))
+  const { year, select } = useYear(ratingYears(results))
   const rows = standings(members, results, year)
   return (
     <>
@@ -118,7 +118,7 @@ function RatingTable() {
 
 function Months() {
   const { members, results } = useData()
-  const { year, select } = useYear(yearsOf(results))
+  const { year, select } = useYear(ratingYears(results))
   const rows = standings(members, results, year)
   const cell = (id: string, m: number) => {
     const rs = results.filter((r) => r.memberId === id && r.year === year && r.month === m)
@@ -150,7 +150,7 @@ function Months() {
 function Years() {
   const { members, results } = useData()
   const thisYear = new Date().getFullYear()
-  const years = yearsOf(results).filter((y) => y < thisYear)
+  const years = ratingYears(results).filter((y) => y < thisYear)
   return (
     <Status>
       {years.length === 0 ? <p>Итоги появятся после завершения первого сезона.</p> : years.map((y) => (
@@ -202,7 +202,8 @@ function CovidTable() {
 function BadgeImg({ name }: { name: string }) {
   const [ok, setOk] = useState(true)
   return (
-    <div className="bimg">
+    // серый квадрат-заглушка только пока нет картинки значка
+    <div className={ok ? 'bimg' : 'bimg ph'}>
       {ok ? <img src={badgeImageUrl(name)} alt={name} loading="lazy" onError={() => setOk(false)} /> : <Icon name="shield" />}
     </div>
   )
@@ -221,7 +222,7 @@ function BadgesInfo() {
                 <BadgeImg name={b.name} />
                 <div>
                   <h3>{b.name}</h3>
-                  <span className={`cat${b.category === 'Элита' ? ' elite' : ''}`}>{b.category}</span>
+                  <span className={`cat${b.category === 'Элита' ? ' elite' : b.category === 'Сложный' ? ' hard' : ''}`}>{b.category}</span>
                   <p>{b.text}</p>
                 </div>
               </li>
@@ -230,12 +231,12 @@ function BadgesInfo() {
         </section>
       ))}
       <section>
-        <h3 className="h3">Top secret</h3>
+        <h3 className="h3">{secretGroupTitle}</h3>
         <ul className="badges">
-          {Array.from({ length: secretBadges }, (_, i) => (
-            <li key={i} className="secret">
-              <div className="bimg"><span>?</span></div>
-              <div><h3>Секретно</h3><p>Условия скрыты.</p></div>
+          {secretBadgeNames.map((n) => (
+            <li key={n} className="secret">
+              <BadgeImg name={n} />
+              <div><h3>{n}</h3><p>Условия скрыты.</p></div>
             </li>
           ))}
         </ul>

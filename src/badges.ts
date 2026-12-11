@@ -53,7 +53,9 @@ export const badgeGroups: BadgeGroup[] = [
   },
 ]
 
-export const secretBadges = 3 // Top secret: названия и условия скрыты
+// Категория «Секретные»: названия видны, условия скрыты. Картинка: public/badges/TOPSECRET1.png и т.д.
+export const secretGroupTitle = 'Секретные'
+export const secretBadgeNames = ['TOPSECRET1', 'TOPSECRET2', 'TOPSECRET3']
 
 export const badgeList: BadgeInfo[] = badgeGroups.flatMap((g) => g.badges)
 

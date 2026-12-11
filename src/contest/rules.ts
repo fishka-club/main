@@ -1,9 +1,10 @@
 import { Member, Ride } from './types';
-import { dow, isWinter, mondayOf, round1, weeksBetween } from './dates';
+import { addDays, dow, isWinter, mondayOf, round1, weeksBetween } from './dates';
 
 /** Все числа регламента в одном месте. version пишется в снимки недель. */
 export const RULES = {
   version: '2027-1.3',
+  startYear: 2027, // очки начисляются с 1 января 2027; раньше только статистика километров
   minRideKm: 10,
   kmTiers: [{ upTo: 50, rate: 0.3 }, { upTo: 100, rate: 0.4 }, { upTo: Infinity, rate: 0.6 }],
   elevTiers: [{ upTo: 500, rate: 0.01 }, { upTo: 1000, rate: 0.015 }, { upTo: Infinity, rate: 0.025 }],
@@ -49,7 +50,9 @@ const emptyRow = (): WeekRow => ({ rides: 0, km: 0, elev: 0, longest: 0, kmPoint
 export function calcContest(members: Member[], rides: Ride[], opts: { frozen?: Set<string> } = {}): ContestResult {
   const starts = rides.map(r => mondayOf(r.date)).sort();
   if (!starts.length) return { weeks: [], byWeek: {} };
-  const weeks = weeksBetween(starts[0], starts[starts.length - 1]);
+  // очки только за недели, воскресенье которых в 2027 году или позже (серия тоже считается с нуля с 2027)
+  const first = `${RULES.startYear}-01-01`;
+  const weeks = weeksBetween(starts[0], starts[starts.length - 1]).filter(w => addDays(w, 6) >= first);
   const byWeek: ContestResult['byWeek'] = {};
   for (const w of weeks) { byWeek[w] = {}; for (const m of members) byWeek[w][m.id] = emptyRow(); }
 

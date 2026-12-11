@@ -6,6 +6,7 @@ import { auth } from './auth'
 import { StoreProvider, useStore } from './store'
 import { awardBadge, badgePoints, badgeKey } from '../contest'
 import { dm, newId } from './util'
+import { setAdminFlag } from '../adminFlag'
 import RidesPage from './RidesPage'
 import BadgesPage from './BadgesPage'
 import VirusPage from './VirusPage'
@@ -27,7 +28,7 @@ function Gate() {
   const [err, setErr] = useState('')
 
   useEffect(() => onAuthStateChanged(auth!, async (u) => {
-    setUser(u); setAdmin(null)
+    setUser(u); setAdmin(null); setAdminFlag(!!u)
     if (u) {
       try { setAdmin((await getDoc(doc(db!, 'admins', u.uid))).exists()) } catch { setAdmin(false) }
     }

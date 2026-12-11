@@ -1,4 +1,4 @@
-export type Member = { id: string; name: string; active: boolean }
+export type Member = { id: string; name: string; active: boolean; role?: string } // role: должность (задаётся в админке)
 
 // monthlyResults: один документ = один участник за один месяц. Пишет админка (кнопка «Опубликовать»).
 // km и elevation: общая статистика (все поездки); contestKm и contestElevation: только зачётные поездки.

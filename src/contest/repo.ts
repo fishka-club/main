@@ -40,7 +40,8 @@ const badgeFromDoc = (d: Record<string, unknown>): AwardedBadge => {
 
 export const subscribeMembers = (db: Firestore, cb: (m: Member[]) => void) => subscribe<Member>(db, COL.members, cb);
 export const subscribeAllRides = (db: Firestore, cb: (r: RideDoc[]) => void) => subscribe<RideDoc>(db, COL.rides, cb);
-export const saveMember = (db: Firestore, m: Member) => setDoc(doc(db, COL.members, m.id), clean({ name: m.name, active: m.active }));
+export const saveMember = (db: Firestore, m: Member) =>
+  setDoc(doc(db, COL.members, m.id), clean({ name: m.name, active: m.active, role: m.role?.trim() || undefined }));
 export const saveRide = (db: Firestore, r: Ride) => setDoc(doc(db, COL.rides, r.id), clean(toRideDoc(r)));
 export const deleteRide = (db: Firestore, id: string) => deleteDoc(doc(db, COL.rides, id));
 
@@ -91,6 +92,20 @@ async function sync(db: Firestore, col: string, docs: { id: string; data: object
     ...docs.map(d => ({ col, id: d.id, data: d.data })),
     ...old.docs.filter(d => !keep.has(d.id)).map(d => ({ col, id: d.id, del: true as const })),
   ];
+}
+
+/**
+ * Удаляет участника вместе с его поездками, выданными и отклонёнными значками.
+ * Журнал Covidbike не трогает: участника из передач и вакцин нужно убрать вручную до удаления.
+ */
+export async function deleteMember(db: Firestore, memberId: string, rideIds: string[], badgeIds: string[], dismissed: DismissedBadge[]) {
+  const ops: Op[] = [
+    ...rideIds.map(id => ({ col: COL.rides, id, del: true as const })),
+    ...badgeIds.map(id => ({ col: COL.badges, id, del: true as const })),
+    ...dismissed.map(b => ({ col: COL.dismissed, id: dismissId(b), del: true as const })),
+    { col: COL.members, id: memberId, del: true as const },
+  ];
+  await commit(db, ops);
 }
 
 export interface PublishInput {

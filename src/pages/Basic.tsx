@@ -20,7 +20,7 @@ export function Members() {
     <main className="page">
       <h1 className="title">Участники</h1>
       {loading ? <p>Загрузка…</p> : (
-        <ul className="members">{list.map((m) => <li key={m.id}>{m.name}</li>)}</ul>
+        <ul className="members">{list.map((m) => <li key={m.id}>{m.name}{m.role && <small className="role"> — {m.role}</small>}</li>)}</ul>
       )}
     </main>
   )

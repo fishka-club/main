@@ -3,12 +3,12 @@ import { db } from '../firebase'
 import {
   badgeCandidates, pendingBadges, sortTransfers,
   subscribeAllRides, subscribeBadges, subscribeDismissed, subscribeMembers, subscribeSettings, subscribeTransfers, subscribeVaccines,
-  type AwardedBadge, type BadgeCandidate, type DismissedBadge, type Member, type Ride, type RideDoc, type Settings, type Transfer, type Vaccine,
+  RULES, type AwardedBadge, type BadgeCandidate, type DismissedBadge, type Member, type Ride, type RideDoc, type Settings, type Transfer, type Vaccine,
 } from '../contest'
 
 /** Выполненные, но ещё не подтверждённые и не отклонённые значки по всем годам, в которых есть поездки. */
 export function pendingFor(members: Member[], rides: Ride[], badges: AwardedBadge[], dismissed: DismissedBadge[]): BadgeCandidate[] {
-  const years = [...new Set(rides.map((r) => +r.date.slice(0, 4)))]
+  const years = [...new Set(rides.map((r) => +r.date.slice(0, 4)))].filter((y) => y >= RULES.startYear)
   return pendingBadges(years.flatMap((y) => badgeCandidates(members, rides, y)), badges, dismissed)
 }
 

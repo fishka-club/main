@@ -390,9 +390,9 @@ export const ratingRegulation: Block[] = [
      "CLUB 200, 2000 UP, CRAZY, 12 MONTHS PRO, TEN GRAND"
     ],
     [
-     "Top secret",
+     "Секретные",
      "—",
-     "3 значка, пока секретные"
+     "TOPSECRET1, TOPSECRET2, TOPSECRET3 (условия скрыты)"
     ]
    ]
   }
@@ -701,13 +701,13 @@ export const badgesRegulation: Block[] = [
   }
  },
  {
-  "h": "1.6 Top secret"
+  "h": "1.6 Секретные"
  },
  {
   "ol": [
-   "Секретно",
-   "Секретно",
-   "Секретно"
+   "TOPSECRET1: условия скрыты",
+   "TOPSECRET2: условия скрыты",
+   "TOPSECRET3: условия скрыты"
   ]
  },
  {

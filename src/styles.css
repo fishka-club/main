@@ -43,6 +43,9 @@ td { padding: 12px; text-align: center; border-top: 1px solid var(--line); font-
 .matrix .pts { font-size: 16px; }
 
 .members { columns: 2 220px; padding-left: 20px; }
+.members .role { color: var(--muted); font-size: 13px; }
+.foot { margin: 8px 16px 24px; text-align: center; font-size: 13px; }
+.foot a { color: var(--muted); }
 .podium { margin: 0 0 20px; }
 .podium h3 { margin: 0 0 6px; font: 800 22px Montserrat, sans-serif; }
 .podium ol { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 6px; }
@@ -58,14 +61,16 @@ td { padding: 12px; text-align: center; border-top: 1px solid var(--line); font-
   .content, .page { margin: 8px; padding: 18px 14px; }
 }
 
-/* Баннер и девиз */
+/* Баннер: картинка, поверх неё слева логотип на всю высоту, правее внизу девиз и название клуба */
 .bannerimg { display: block; width: 100%; height: auto; }
-.bannerfallback { padding: 40px 24px; background: var(--ink); color: #fff; font: italic 900 48px Montserrat, sans-serif; }
+.bannerfallback { min-height: clamp(70px, 18vw, 300px); background: var(--ink); }
 .hero { position: relative; }
-/* Девиз поверх баннера, справа. Цвет и положение правятся здесь */
-.motto { position: absolute; right: clamp(12px, 3vw, 48px); top: 50%; transform: translateY(-50%); text-align: right; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.65); }
-.motto .la { font: italic 800 clamp(14px, 2.6vw, 34px)/1.1 Montserrat, sans-serif; }
-.motto small { display: block; margin-top: 4px; font-size: clamp(10px, 1.2vw, 14px); opacity: .9; }
+.heroover { position: absolute; inset: 0; display: flex; align-items: stretch; }
+.herologo { display: block; height: 100%; width: auto; flex: none; }
+/* текст внизу баннера: сверху девиз белым, под ним название клуба. Отступ снизу оставляет место красной полосе баннера */
+.herotext { display: flex; flex-direction: column; justify-content: flex-end; align-self: flex-end; min-width: 0; padding: 0 12px clamp(8px, 2.2vw, 30px) clamp(8px, 1.6vw, 24px); }
+.motto1 { color: #fff; font: italic 800 clamp(11px, 2.3vw, 32px)/1.15 Montserrat, sans-serif; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.motto2 { color: #d60606; font: italic 900 clamp(15px, 4vw, 60px)/1.05 Montserrat, sans-serif; letter-spacing: .5px; white-space: nowrap; }
 
 /* Верхнее меню: активный пункт — красный параллелограмм, косые линии с обеих сторон */
 .topnav { display: flex; background: var(--ink); overflow-x: auto; }
@@ -118,7 +123,6 @@ td { padding: 12px; text-align: center; border-top: 1px solid var(--line); font-
   .bar { gap: 6px; }
   .demo { padding: 6px 12px; font-size: 13px; }
 }
-@media (max-width: 480px) { .motto small { display: none; } }
 
 /* Мероприятия */
 .page.wide { max-width: 980px; }
@@ -143,11 +147,14 @@ td { padding: 12px; text-align: center; border-top: 1px solid var(--line); font-
 .badges li { display: flex; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; }
 .badges h3 { margin: 0 0 4px; font: 800 17px Montserrat, sans-serif; }
 .badges p { margin: 0; color: var(--muted); }
-.bimg { flex: none; width: 88px; height: 88px; display: grid; place-items: center; background: var(--bg); border-radius: 10px; color: #aeb2b6; overflow: hidden; }
+.bimg { flex: none; width: 88px; height: 88px; display: grid; place-items: center; color: #aeb2b6; }
+/* серый квадрат только пока у значка нет картинки */
+.bimg.ph { background: var(--bg); border-radius: 10px; overflow: hidden; }
 .bimg img { width: 100%; height: 100%; object-fit: contain; }
 .bimg .ico { width: 40px; height: 40px; }
 .bname { display: flex; align-items: center; gap: 10px; font-weight: 500; }
-.bname .bimg { width: 40px; height: 40px; border-radius: 6px; }
+.bname .bimg { width: 40px; height: 40px; }
+.bname .bimg.ph { border-radius: 6px; }
 .bname .bimg .ico { width: 20px; height: 20px; }
 
 /* Статистика клуба */
@@ -174,6 +181,8 @@ td { padding: 12px; text-align: center; border-top: 1px solid var(--line); font-
 .intro { max-width: 70ch; line-height: 1.5; margin-top: 0; }
 .cat { display: inline-block; margin: 0 0 4px; padding: 1px 8px; border-radius: 999px; background: var(--bg); font-size: 12px; font-weight: 500; }
 .cat.elite { background: var(--red); color: #fff; }
+/* уровень «Сложный»: как «Элита», но другой цвет */
+.cat.hard { background: #5f3dc4; color: #fff; }
 .secret .bimg span { font: 800 36px Montserrat, sans-serif; color: #aeb2b6; }
 .secret h3 { color: var(--muted); }
 .text ol, .text ul { padding-left: 22px; }
