@@ -199,7 +199,14 @@ small { color: var(--muted); font-weight: 400; font-size: 12px; }
 .calm b { display: block; margin-bottom: 4px; font: 700 14px Montserrat, sans-serif; }
 .calg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .cd { text-align: center; font-size: 12px; padding: 3px 0; border-radius: 4px; background: var(--bg); }
-.cd.on { text-decoration: line-through; color: var(--muted); background: #fff; border: 1px solid var(--line); }
+/* закрытый день: красный диагональный крест поверх приглушённого числа (цвет креста и толщина: #d60606 и 1px) */
+.cd.on {
+  color: var(--muted); border: 1px solid var(--line);
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), #d60606 calc(50% - 1px), #d60606 calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to bottom right, transparent calc(50% - 1px), #d60606 calc(50% - 1px), #d60606 calc(50% + 1px), transparent calc(50% + 1px)),
+    #fff;
+}
 .cd.bonus { font-style: italic; opacity: .8; }
 
 /* Админка */
