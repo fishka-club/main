@@ -55,7 +55,7 @@ Covidbike написан по вашему описанию игры. Правь
 
 | Коллекция | Доступ | Что |
 |---|---|---|
-| `members` | сайт читает | `name` («Фамилия Имя»), `active`, `role` (должность, не обязательно) |
+| `members` | сайт читает | `name` («Фамилия Имя»), `active`, `role` (должность), `rank` (число: порядок и цвет в списке, участникам не показывается) |
 | `monthlyResults` | сайт читает | `memberId`, `year`, `month`, `km`, `elevation` (вся статистика), `contestKm`, `contestElevation`, `points` |
 | `badgeAwards` | сайт читает | `memberId`, `badge`, `date`, `year`, `points` |
 | `raceResults` | сайт читает | `memberId`, `date`, `year`, `stage`, `place` |
