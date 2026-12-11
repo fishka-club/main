@@ -41,7 +41,7 @@ const badgeFromDoc = (d: Record<string, unknown>): AwardedBadge => {
 export const subscribeMembers = (db: Firestore, cb: (m: Member[]) => void) => subscribe<Member>(db, COL.members, cb);
 export const subscribeAllRides = (db: Firestore, cb: (r: RideDoc[]) => void) => subscribe<RideDoc>(db, COL.rides, cb);
 export const saveMember = (db: Firestore, m: Member) =>
-  setDoc(doc(db, COL.members, m.id), clean({ name: m.name, active: m.active, role: m.role?.trim() || undefined }));
+  setDoc(doc(db, COL.members, m.id), clean({ name: m.name, active: m.active, role: m.role?.trim() || undefined, rank: m.rank }));
 export const saveRide = (db: Firestore, r: Ride) => setDoc(doc(db, COL.rides, r.id), clean(toRideDoc(r)));
 export const deleteRide = (db: Firestore, id: string) => deleteDoc(doc(db, COL.rides, id));
 

@@ -1,6 +1,6 @@
 export type RideType = 'bike' | 'trainer' | 'ebike';
 
-export interface Member { id: string; name: string; active: boolean; role?: string; }
+export interface Member { id: string; name: string; active: boolean; role?: string; rank?: number; }
 
 export interface Ride {
   id: string;
