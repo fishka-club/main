@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { deleteMember, saveMember, saveVirusSettings, type Member } from '../contest'
 import { db } from '../firebase'
 import { useStore } from './store'
-import { byName, newId } from './util'
+import { newId } from './util'
+import { DEFAULT_RANK, byRank, memberColor, rankOf } from '../ranks'
 
 /** Ключ для сравнения имён: без регистра, ё = е, лишних пробелов и порядка слов («Иванов Иван» = «Иван Иванов»). */
 const nameKey = (s: string) => s.toLowerCase().replace(/ё/g, 'е').split(/\s+/).filter(Boolean).sort().join(' ')
@@ -12,6 +13,7 @@ export default function MembersPage() {
   const { members, rides, badges, dismissed, transfers, vaccines, settings } = useStore()
   const [name, setName] = useState('')
   const [role, setRole] = useState('')
+  const [rank, setRank] = useState('')
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
 
   /** Участник с таким же именем (кроме самого себя) или null. */
@@ -22,8 +24,8 @@ export default function MembersPage() {
     if (!n) return
     const t = twin(n)
     if (t) return setMsg({ ok: false, text: `Такой участник уже есть: «${t.name}»${t.active ? '' : ' (неактивен, включите его галочкой «Активен»)'}.` })
-    await saveMember(db!, { id: newId(), name: n, active: true, role: clean(role) || undefined })
-    setName(''); setRole(''); setMsg({ ok: true, text: `Добавлен: ${n}` })
+    await saveMember(db!, { id: newId(), name: n, active: true, role: clean(role) || undefined, rank: rank.trim() === '' ? undefined : +rank })
+    setName(''); setRole(''); setRank(''); setMsg({ ok: true, text: `Добавлен: ${n}` })
   }
 
   const rename = async (m: Member, input: HTMLInputElement) => {
@@ -41,6 +43,13 @@ export default function MembersPage() {
     const r = clean(input.value)
     if (r === (m.role ?? '')) return
     await saveMember(db!, { ...m, role: r || undefined })
+  }
+
+  const setRankOf = async (m: Member, input: HTMLInputElement) => {
+    const v = input.value.trim()
+    const r = v === '' || !Number.isFinite(+v) ? undefined : Math.round(+v)
+    if (r === m.rank) return
+    await saveMember(db!, { ...m, rank: r })
   }
 
   const remove = async (m: Member) => {
@@ -61,21 +70,23 @@ export default function MembersPage() {
 
   return (
     <>
-      <p className="note">Имя пишите как на сайте: «Фамилия Имя». Фамилия берётся для страниц «Выполнение» и «Награды». Неактивные не показываются на сайте и в формах. Должность (например «Президент») показывается на странице «Участники».</p>
+      <p className="note">Имя пишите как на сайте: «Фамилия Имя». Фамилия берётся для страниц «Выполнение» и «Награды». Неактивные не попадают в формы ввода, а на странице «Участники» идут в конце списка серым. Должность (например «Президент») показывается на странице «Участники». Ранг (число) участникам не виден: от него зависят порядок и цвет имени в списке (меньше число, выше в списке; пусто = 4, как у обычных участников).</p>
       <div className="row">
         <input type="text" value={name} placeholder="Фамилия Имя" onChange={(e) => { setName(e.target.value); setMsg(null) }} onKeyDown={(e) => e.key === 'Enter' && add()} />
         <input type="text" value={role} placeholder="Должность (не обязательно)" onChange={(e) => setRole(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} />
+        <input type="number" step="1" min="1" style={{ width: 90 }} value={rank} placeholder={`Ранг (${DEFAULT_RANK})`} onChange={(e) => setRank(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} aria-label="Ранг" />
         <button className="primary" onClick={add}>Добавить участника</button>
       </div>
       {msg && <div className={`hint ${msg.ok ? 'ok' : 'warn'}`} role="status">{msg.text}</div>}
       <div className="scroll">
         <table>
-          <thead><tr><th className="l">Имя</th><th className="l">Должность</th><th>Активен</th><th></th></tr></thead>
+          <thead><tr><th className="l">Имя</th><th className="l">Должность</th><th>Ранг</th><th>Активен</th><th></th></tr></thead>
           <tbody>
-            {[...members].sort(byName).map((m) => (
+            {[...members].sort(byRank).map((m) => (
               <tr key={m.id}>
-                <td className="l"><input type="text" defaultValue={m.name} onBlur={(e) => rename(m, e.target)} aria-label={`Имя: ${m.name}`} /></td>
+                <td className="l"><input type="text" defaultValue={m.name} style={{ color: memberColor(m) }} onBlur={(e) => rename(m, e.target)} aria-label={`Имя: ${m.name}`} /></td>
                 <td className="l"><input type="text" defaultValue={m.role ?? ''} placeholder="—" onBlur={(e) => setRoleOf(m, e.target)} aria-label={`Должность: ${m.name}`} /></td>
+                <td><input type="number" step="1" min="1" style={{ width: 70 }} defaultValue={m.rank ?? ''} placeholder={String(DEFAULT_RANK)} key={`${m.id}-${rankOf(m)}`} onBlur={(e) => setRankOf(m, e.target)} aria-label={`Ранг: ${m.name}`} /></td>
                 <td><input type="checkbox" checked={m.active} onChange={(e) => saveMember(db!, { ...m, active: e.target.checked })} aria-label={`Активен: ${m.name}`} /></td>
                 <td><button onClick={() => remove(m)}>Удалить</button></td>
               </tr>

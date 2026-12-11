@@ -83,13 +83,13 @@ function Shell({ email }: { email: string }) {
       </div>
       <Banner />
       {!ready ? <p>Загрузка данных…</p> : (
-        <>
+        <div key={tab} className="fade">
           {tab === 'rides' && <RidesPage />}
           {tab === 'badges' && <BadgesPage />}
           {tab === 'virus' && <VirusPage />}
           {tab === 'members' && <MembersPage />}
           {tab === 'publish' && <PublishPage />}
-        </>
+        </div>
       )}
     </main>
   )
