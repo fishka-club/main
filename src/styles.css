@@ -226,3 +226,9 @@ small { color: var(--muted); font-weight: 400; font-size: 12px; }
 .adm .nt div { margin-top: 6px; }
 .adm .tabs button { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 500; cursor: pointer; }
 .adm .tabs button.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* Плавное появление страницы и вкладок при переходе; кнопки и пункты меню слегка сглажены */
+.fade { animation: fadein .25s ease-out both; }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.topnav a, .side a, .drawer a, .tabs a, .adm .tabs button { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+@media (prefers-reduced-motion: reduce) { .fade { animation: none; } .topnav a, .side a, .drawer a, .tabs a, .adm .tabs button { transition: none; } }

@@ -117,6 +117,8 @@ export default function App() {
         ))}
       </nav>
       {demo && <div className="demo">Демо-данные: Firebase не подключён (см. README)</div>}
+      {/* key по первому сегменту пути: при переходе между разделами страница плавно появляется */}
+      <div key={pathname.split('/')[1] ?? ''} className="fade">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/zachety" element={<Zachety />}>
@@ -136,6 +138,7 @@ export default function App() {
         ))}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </div>
       {!isAdmin && (
         <footer className="foot"><Link to="/admin">Вход для администраторов</Link></footer>
       )}
