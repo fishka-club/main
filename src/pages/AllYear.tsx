@@ -11,9 +11,13 @@ function Calendar({ dates, bonus }: { dates: string[]; bonus: boolean }) {
   const closed = new Set(dates)
   return (
     <div className="cal">
-      {MONTH_NAMES.map((name, mi) => (
+      {MONTH_NAMES.map((name, mi) => {
+        // месяц закрыт полностью, если закрыты все его обычные дни (29 февраля бонусная дата и на это не влияет)
+        const regular = mi === 1 ? 28 : DAYS[mi]
+        const done = Array.from({ length: regular }, (_, di) => closed.has(`${String(mi + 1).padStart(2, '0')}-${String(di + 1).padStart(2, '0')}`)).every(Boolean)
+        return (
         <div key={name} className="calm">
-          <b>{name}</b>
+          <b className={done ? 'done' : undefined}>{name}</b>
           <div className="calg">
             {Array.from({ length: DAYS[mi] }, (_, di) => {
               const d = di + 1
@@ -24,7 +28,8 @@ function Calendar({ dates, bonus }: { dates: string[]; bonus: boolean }) {
             })}
           </div>
         </div>
-      ))}
+        )
+      })}
     </div>
   )
 }
