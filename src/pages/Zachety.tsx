@@ -59,7 +59,7 @@ export function TabPage() {
   const { section = '', tab = '' } = useParams()
   const View = VIEWS[section]?.[tab]
   if (!View) return <Navigate to={`/zachety/${section}/${firstTab(section)}`} replace />
-  return <View />
+  return <div key={`${section}/${tab}`} className="fade"><View /></div>
 }
 
 function Text({ k, f }: { k: string; f: 'regulation' | 'info' }) {

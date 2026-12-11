@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useData } from '../data'
+import { byRank, memberColor } from '../ranks'
 
 export function Home() {
   return (
@@ -15,12 +16,12 @@ export function Home() {
 
 export function Members() {
   const { members, loading } = useData()
-  const list = members.filter((m) => m.active).sort((a, b) => a.name.localeCompare(b.name, 'ru'))
+  const list = [...members].sort(byRank) // по рангу, неактивные в конце
   return (
     <main className="page">
       <h1 className="title">Участники</h1>
       {loading ? <p>Загрузка…</p> : (
-        <ul className="members">{list.map((m) => <li key={m.id}>{m.name}{m.role && <small className="role"> — {m.role}</small>}</li>)}</ul>
+        <ul className="members">{list.map((m) => <li key={m.id} style={{ color: memberColor(m) }}>{m.name}{m.role && <small className="role"> — {m.role}</small>}</li>)}</ul>
       )}
     </main>
   )
