@@ -6,15 +6,16 @@ import {
 import { db } from '../firebase'
 import { pendingFor, useStore } from './store'
 import { byName, dm, newId, num } from './util'
+import { DISTRICTS, EXPLORER_GOAL, districtName, placeName, placesOf } from '../places'
 
 type F = {
   memberId: string; date: string; time: string; type: RideType; km: string; elev: string
   group: boolean; club: boolean; organizer: boolean; race: boolean; stage: string; finished: boolean; place: string
-  dz: boolean; km2: string; elev2: string
+  dz: boolean; km2: string; elev2: string; places: string[]
 }
 const blank = (memberId: string, date: string): F => ({
   memberId, date, time: '10:00', type: 'bike', km: '', elev: '', group: false, club: false, organizer: false,
-  race: false, stage: '', finished: true, place: '', dz: false, km2: '', elev2: '',
+  race: false, stage: '', finished: true, place: '', dz: false, km2: '', elev2: '', places: [],
 })
 const TYPES: Record<RideType, string> = { bike: 'Велосипед', trainer: 'Тренажёр', ebike: 'Электровелосипед' }
 const DN = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб']
@@ -30,6 +31,23 @@ export default function RidesPage() {
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
   const set = <K extends keyof F>(k: K, v: F[K]) => setF((x) => ({ ...x, [k]: v }))
+  const [district, setDistrict] = useState(DISTRICTS[0].key)
+  const [showPlaces, setShowPlaces] = useState(false)
+
+  // населённые пункты: что уже отмечено у участника в этом году в других заездах (id → дата), такие выбрать повторно нельзя
+  const curMember = f.memberId || active[0]?.id || ''
+  const rideYear = f.date.slice(0, 4)
+  const visited = useMemo(() => {
+    const m = new Map<string, string>()
+    for (const r of rides) {
+      if (r.memberId !== curMember || r.id === editing || r.type !== 'bike' || !r.date.startsWith(rideYear)) continue
+      for (const p of r.places ?? []) if (!m.has(p) || r.date < (m.get(p) as string)) m.set(p, r.date)
+    }
+    return m
+  }, [rides, curMember, editing, rideYear])
+  const chosen = f.places.filter((p) => !visited.has(p))
+  const exploreTotal = visited.size + chosen.length
+  const togglePlace = (id: string) => set('places', f.places.includes(id) ? f.places.filter((p) => p !== id) : [...f.places, id])
 
   const km = (+f.km || 0) + (f.dz ? +f.km2 || 0 : 0)
   const elev = (+f.elev || 0) + (f.dz ? +f.elev2 || 0 : 0)
@@ -68,6 +86,7 @@ export default function RidesPage() {
       organizer: f.group && !club && f.organizer, race: f.race,
       ...(f.race ? { stage: f.stage.trim(), finished: f.finished, ...(f.finished ? { place: +f.place } : {}) } : {}),
       ...(f.dz ? { merged: { km: +f.km2 || 0, elev: +f.elev2 || 0 } } : {}),
+      ...(f.type === 'bike' && chosen.length ? { places: chosen } : {}),
     }
     // какие значки стали выполненными именно после этой поездки
     const before = new Set(pendingFor(members, rides, badges, dismissed).map(badgeKey))
@@ -90,7 +109,7 @@ export default function RidesPage() {
       memberId: r.memberId, date: r.date, time: r.time, type: r.type, km: String(Math.round((r.km - (r.merged?.km ?? 0)) * 100) / 100),
       elev: String(r.elev - (r.merged?.elev ?? 0)), group: r.group, club: r.club, organizer: r.organizer, race: r.race,
       stage: r.stage ?? '', finished: r.finished ?? true, place: r.place ? String(r.place) : '',
-      dz: !!r.merged, km2: r.merged ? String(r.merged.km) : '', elev2: r.merged ? String(r.merged.elev) : '',
+      dz: !!r.merged, km2: r.merged ? String(r.merged.km) : '', elev2: r.merged ? String(r.merged.elev) : '', places: r.places ?? [],
     })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -154,6 +173,44 @@ export default function RidesPage() {
           {f.finished && <label className="f">Место в категории<input type="number" min="1" value={f.place} onChange={(e) => set('place', e.target.value)} /></label>}
         </div>
       )}
+      {f.type === 'bike' && (
+        <div className="places">
+          <button type="button" aria-expanded={showPlaces} onClick={() => setShowPlaces((v) => !v)}>
+            Населённые пункты{chosen.length ? `: ${chosen.length}` : ''} {showPlaces ? '▲' : '▼'}
+          </button>
+          <span className="note"> У участника за {rideYear || 'год'}: {exploreTotal} из {EXPLORER_GOAL}</span>
+          {showPlaces && (
+            <div className="placebox">
+              <label className="f">Район
+                <select value={district} onChange={(e) => setDistrict(e.target.value)}>
+                  {DISTRICTS.map((d) => <option key={d.key} value={d.key}>{d.name}</option>)}
+                </select>
+              </label>
+              <div className="placegrid">
+                {placesOf(district).map((p) => {
+                  const seen = visited.get(p.id)
+                  return (
+                    <label key={p.id} className={`ck place${seen ? ' seen' : ''}`} title={seen ? `Уже отмечено ${dm(seen)}` : undefined}>
+                      <input type="checkbox" checked={!!seen || chosen.includes(p.id)} disabled={!!seen} onChange={() => togglePlace(p.id)} />
+                      {p.name}{seen ? ` (${dm(seen)})` : ''}
+                    </label>
+                  )
+                })}
+              </div>
+              <p className="note">Отмечайте населённые пункты, внутри границ которых прошёл трек. Серые уже отмечены у этого участника в {rideYear || 'этом'} году. Заезд для EXPLORER должен начинаться и заканчиваться в одном из городов: Тирасполь, Дубоссары, Григориополь, Бендеры, Каменка, Рыбница.</p>
+            </div>
+          )}
+          {chosen.length > 0 && (
+            <div className="chips">
+              {chosen.map((id) => (
+                <button type="button" key={id} className="chip" onClick={() => togglePlace(id)} title="Убрать">
+                  {placeName(id)} ({districtName(id.split(':')[0])}) ×
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
       <div className={`hint ${hint.ok ? 'ok' : 'warn'}`}>{hint.text}</div>
       <div className="row">
         <button className="primary" disabled={busy} onClick={submit}>{editing ? 'Сохранить изменения' : 'Добавить поездку'}</button>
@@ -183,7 +240,7 @@ export default function RidesPage() {
               {weekRides.map((r) => {
                 const tags = [
                   r.merged ? `дозапись ${num(r.km - r.merged.km)} + ${num(r.merged.km)} км` : '', r.group ? 'группа' : '', r.club ? 'клубный' : '',
-                  r.organizer ? 'организатор' : '', r.race ? `гонка ${r.stage ?? ''}${r.finished ? `, место ${r.place}` : ', не финиш'}` : '',
+                  r.organizer ? 'организатор' : '', r.places?.length ? `пункты: ${r.places.map(placeName).join(', ')}` : '', r.race ? `гонка ${r.stage ?? ''}${r.finished ? `, место ${r.place}` : ', не финиш'}` : '',
                 ].filter(Boolean).join(', ')
                 return (
                   <tr key={r.id}>
