@@ -18,6 +18,7 @@ export interface Ride {
   finished?: boolean;
   place?: number;
   merged?: { km: number; elev: number }; // вторая запись дозаписи (уже входит в km/elev)
+  places?: string[];       // отмеченные населённые пункты (значок EXPLORER), id из src/places.ts
   link?: string;
   note?: string;
 }

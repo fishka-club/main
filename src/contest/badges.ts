@@ -19,14 +19,14 @@ export const BADGES: BadgeInfo[] = [
   { key: 'CLUB LEGEND', group: 'Особые', level: 'Средний', condition: '20 воскресных клубных заездов' },
   { key: 'CRAZY', group: 'Особые', level: 'Элита', condition: '200 км и 2000 м набора за 1 поездку' },
   { key: 'CENTURY CLUB', group: 'Особые', level: 'Сложный', condition: '10 заездов по 100 км' },
-  { key: 'EXPLORER', group: 'Особые', level: 'Базовый', condition: '20 населённых пунктов (вручную)', manual: true },
-  { key: 'TOPSECRET1', group: 'Секретные', level: 'Секретный', condition: 'условия скрыты (вручную)', manual: true },
-  { key: 'TOPSECRET2', group: 'Секретные', level: 'Секретный', condition: 'условия скрыты (вручную)', manual: true },
-  { key: 'TOPSECRET3', group: 'Секретные', level: 'Секретный', condition: 'условия скрыты (вручную)', manual: true },
+  { key: 'EXPLORER', group: 'Особые', level: 'Базовый', condition: '20 разных населённых пунктов за год (по отметкам в заездах)' },
+  { key: 'TOP SECRET 1', group: 'Секретные', level: 'Секретный', condition: 'условия скрыты (вручную)', manual: true },
+  { key: 'TOP SECRET 2', group: 'Секретные', level: 'Секретный', condition: 'условия скрыты (вручную)', manual: true },
+  { key: 'TOP SECRET 3', group: 'Секретные', level: 'Секретный', condition: 'условия скрыты (вручную)', manual: true },
 ];
 
 /** Очки за значок по уровню (регламент 2027, п. 4.1). Руководитель может изменить при подтверждении. */
-export const LEVEL_POINTS: Record<string, number> = { 'Базовый': 15, 'Средний': 30, 'Сложный': 45, 'Элита': 75 };
+export const LEVEL_POINTS: Record<string, number> = { 'Базовый': 15, 'Средний': 30, 'Сложный': 45, 'Элита': 75, 'Секретный': 50 };
 export const badgePoints = (key: string): number => LEVEL_POINTS[BADGES.find(b => b.key === key)?.level ?? ''] ?? 0;
 
 export interface BadgeCandidate { memberId: string; key: string; year: number; date: string; }
@@ -70,6 +70,10 @@ export function badgeCandidates(members: Member[], rides: Ride[], year: number):
         add(key, d);
       }
     }
+    // EXPLORER: 20 разных населённых пунктов за год, дата по заезду, на котором набралось 20
+    const seen = new Set<string>(); let explorer = '';
+    for (const r of R) { for (const p of r.places ?? []) seen.add(p); if (!explorer && seen.size >= 20) explorer = r.date; }
+    if (explorer) add('EXPLORER', explorer);
     if (g5) add('FIVE GRAND', g5);
     if (g10) add('TEN GRAND', g10);
     if ([1, 2, 3, 4].every(s => seasonFirst[s])) add('4 SEASONS', [1, 2, 3, 4].map(s => seasonFirst[s]).sort()[3]);
