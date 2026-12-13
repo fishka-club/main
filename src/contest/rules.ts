@@ -3,7 +3,7 @@ import { addDays, dow, isWinter, mondayOf, round1, weeksBetween } from './dates'
 
 /** Все числа регламента в одном месте. version пишется в снимки недель. */
 export const RULES = {
-  version: '2027-1.3',
+  version: '2027-1.5',
   startYear: 2027, // очки начисляются с 1 января 2027; раньше только статистика километров
   minRideKm: 10,
   kmTiers: [{ upTo: 50, rate: 0.3 }, { upTo: 100, rate: 0.4 }, { upTo: Infinity, rate: 0.6 }],
