@@ -4,7 +4,7 @@ React + Vite + TypeScript, данные в Firebase Firestore, хостинг н
 
 ## Баннер
 Фон — `public/banner.jpg` (рекомендуется 1600 × 300 px). Поверх него слева логотип `public/club_fishka.png` (на всю высоту баннера),
-правее внизу девиз белым и «ВЕЛОКЛУБ ФИШКА» цветом #d60606. Тексты — в `src/content.ts` (`MOTTO`, `CLUB_TITLE`), цвета и размеры — в `src/styles.css`, блок «Баннер».
+правее внизу «ВЕЛОКЛУБ ФИШКА» цветом #d60606, а под ней девиз белым. Тексты — в `src/content.ts` (`MOTTO`, `CLUB_TITLE`), цвета и размеры — в `src/styles.css`, блок «Баннер».
 
 ## Значки
 Список значков и описания для вкладки «Информация» — `src/badges.ts`. Картинка значка — `public/badges/<название значка>.png`
@@ -81,3 +81,6 @@ npm run dev
 Settings → Pages → Source: **GitHub Actions**; в Settings → Secrets and variables → Actions → Variables
 добавить `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`.
 Файл `.github/workflows/deploy.yml` должен быть в репозитории (папка скрытая — создавайте вручную, если не загружается).
+
+## Значок во вкладке браузера (favicon)
+Файл `public/club_fishka.png` подключён в `index.html` (`<link rel="icon" ...>`). Для чёткого значка положите квадратную картинку (например 64×64 или 192×192 px, PNG) как `public/favicon.png` и замените в `index.html` `href="./club_fishka.png"` на `href="./favicon.png"`. Браузеры кэшируют значок, после замены может понадобиться Ctrl+F5.
