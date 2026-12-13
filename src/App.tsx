@@ -24,7 +24,7 @@ const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
 ]
 
 // Баннер: картинка public/banner.jpg (рекомендуется 1600 × 300 px), поверх неё слева логотип public/club_fishka.png
-// на всю высоту баннера, правее внизу девиз (белый) и название клуба (красный). Цвета и размеры: src/styles.css, блок «Баннер».
+// на всю высоту баннера, правее внизу название клуба (красный), под ним девиз (белый). Цвета и размеры: src/styles.css, блок «Баннер».
 function Banner() {
   const [bg, setBg] = useState(true)
   const [logo, setLogo] = useState(true)
@@ -37,8 +37,8 @@ function Banner() {
       <div className="heroover">
         {logo && <img className="herologo" src={`${base}club_fishka.png`} alt="Велоклуб Фишка" onError={() => setLogo(false)} />}
         <div className="herotext">
-          <span className="motto1">{MOTTO}</span>
           <span className="motto2">{CLUB_TITLE}</span>
+          <span className="motto1">{MOTTO}</span>
         </div>
       </div>
     </>
