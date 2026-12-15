@@ -28,3 +28,10 @@ export const races: Race[] = [
   { date: '2027-10-02', name: 'ВАЛЯ АДЫНКА XCM 2027', place: 'Валя Адынка, Каменский район', distances: '63 км, 42 км, 21 км, детская — 4 км', kind: 'MTB велогонка', url: 'http://hi-trail.ru/valya-adynka-xcm-2027/' },
   { date: '2027-11-06', name: 'БЕЛАЯ ДОЛИНА XCM 2027', place: 'Большой Молокиш, Рыбницкий район', distances: '57 км, 31 км, 11 км, детская — 4 км', kind: 'MTB велогонка', url: 'http://hi-trail.ru/belaya-dolina-xcm-2027/' },
 ]
+
+// Клубный заезд на главной: каждое воскресенье, дата подставляется автоматически (ближайшее воскресенье).
+export const clubRide = {
+  time: '10:00',
+  telegramUrl: 'https://t.me/club_fishka',
+  telegramLabel: 't.me/club_fishka',
+}

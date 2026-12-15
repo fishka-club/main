@@ -29,3 +29,11 @@ export const ratingYears = (results: Result[]) =>
 
 export const fmt = (n: number) => n.toLocaleString('ru-RU')
 export const MONTHS = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек']
+
+// Времена года внутри одного календарного года: зима = янв, фев и дек этого же года (дек 2026 + янв и фев 2026 — одна «зима 2026»).
+export const SEASONS = [
+  { name: 'Зима', months: [1, 2, 12], hint: 'янв, фев, дек' },
+  { name: 'Весна', months: [3, 4, 5], hint: 'мар – май' },
+  { name: 'Лето', months: [6, 7, 8], hint: 'июн – авг' },
+  { name: 'Осень', months: [9, 10, 11], hint: 'сен – ноя' },
+]

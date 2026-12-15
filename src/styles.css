@@ -251,3 +251,20 @@ small { color: var(--muted); font-weight: 400; font-size: 12px; }
 .place.seen { color: #aeb2b6; cursor: not-allowed; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .chip { padding: 3px 10px; border-radius: 999px; font-size: 13px; }
+
+/* Главная: ближайшие поездки (под красной чертой) */
+.next { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 22px; }
+.nextcard { padding: 14px 18px; border-left: 4px solid var(--red); background: var(--bg); border-radius: 0 8px 8px 0; }
+.nextcard h2 { margin: 0 0 6px; font: 800 18px Montserrat, sans-serif; text-transform: uppercase; }
+.nextcard p { margin: 4px 0; }
+.nextcard .when { font-size: 18px; }
+@media (max-width: 760px) { .next { grid-template-columns: 1fr; } }
+
+/* Статистика клуба: разбор по участнику */
+.who { background: none; border: 0; padding: 0; font: 500 16px Roboto, sans-serif; color: var(--ink); cursor: pointer; text-align: left; text-decoration: underline dotted; text-underline-offset: 3px; }
+.who:hover, .who[aria-expanded="true"] { color: var(--red); }
+.who:focus-visible { outline: 3px solid #ffb3b8; outline-offset: 2px; }
+tr.detail > td { background: var(--bg); padding: 12px 14px; }
+.detailgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; text-align: left; }
+.detailgrid h4 { margin: 0 0 6px; font: 700 14px Montserrat, sans-serif; }
+.detailgrid table { background: #fff; }

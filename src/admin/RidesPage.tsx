@@ -125,6 +125,18 @@ export default function RidesPage() {
     await saveFreezes(db!, keys)
   }
 
+  // статистика недели по участникам: все поездки недели (и тренажёр, и электровелосипед), фильтр участника не влияет
+  const weekStats = useMemo(() => {
+    const m = new Map<string, { id: string; km: number; longest: number; elev: number }>()
+    for (const r of rides) {
+      if (mondayOf(r.date) !== week) continue
+      const x = m.get(r.memberId) ?? { id: r.memberId, km: 0, longest: 0, elev: 0 }
+      x.km += r.km; x.elev += r.elev; x.longest = Math.max(x.longest, r.km)
+      m.set(r.memberId, x)
+    }
+    return [...m.values()].sort((a, b) => b.km - a.km || a.id.localeCompare(b.id))
+  }, [rides, week])
+
   const wr = contest.byWeek[week]
   const total = weekRides.reduce((s, r) => ({ km: s.km + r.km, el: s.el + r.elev, ck: s.ck + (counted(r) ? r.km : 0), ce: s.ce + (counted(r) ? r.elev : 0) }), { km: 0, el: 0, ck: 0, ce: 0 })
 
@@ -260,6 +272,27 @@ export default function RidesPage() {
           </table>
         )}
       </div>
+
+      <h2>Статистика за неделю по участникам</h2>
+      <div className="scroll">
+        {weekStats.length === 0 ? <p style={{ padding: 12 }}>Поездок за эту неделю нет.</p> : (
+          <table>
+            <thead><tr><th className="l">Участник</th><th>Километры</th><th>Самый длинный, км</th><th>Высота, м</th></tr></thead>
+            <tbody>
+              {weekStats.map((x) => (
+                <tr key={x.id}><td className="l">{name(x.id)}</td><td>{num(x.km)}</td><td>{num(x.longest)}</td><td>{num(x.elev)}</td></tr>
+              ))}
+              <tr>
+                <td className="l"><b>Всего</b></td>
+                <td><b>{num(weekStats.reduce((s, x) => s + x.km, 0))}</b></td>
+                <td><b>{num(Math.max(...weekStats.map((x) => x.longest)))}</b></td>
+                <td><b>{num(weekStats.reduce((s, x) => s + x.elev, 0))}</b></td>
+              </tr>
+            </tbody>
+          </table>
+        )}
+      </div>
+      <p className="note">Считаются все поездки недели, включая тренажёр и электровелосипед (общая статистика).</p>
 
       <h2>Очки за неделю</h2>
       <div className="scroll">
