@@ -19,6 +19,8 @@ function UpcomingRides() {
   const sunday = nextSunday()
   const race = races.find((r) => (r.dateEnd ?? r.date) >= today) // первая из ещё не прошедших гонок календаря
   return (
+    <>
+    <h2 className="h3">Ближайшие заезды</h2>
     <div className="next">
       <section className="nextcard">
         <h2>Клубный заезд</h2>
@@ -36,6 +38,7 @@ function UpcomingRides() {
         ) : <p>Гонки сезона завершены. <Link to="/events">Мероприятия</Link></p>}
       </section>
     </div>
+    </>
   )
 }
 
