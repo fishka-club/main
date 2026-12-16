@@ -20,7 +20,7 @@ function UpcomingRides() {
   const race = races.find((r) => (r.dateEnd ?? r.date) >= today) // первая из ещё не прошедших гонок календаря
   return (
     <>
-    <h2 className="h3">Ближайшие заезды</h2>
+    <h2 className="h3">Ближайшие события</h2>
     <div className="next">
       <section className="nextcard">
         <h2>Клубный заезд</h2>
