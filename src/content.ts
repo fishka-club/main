@@ -26,7 +26,7 @@ export const CLUB_TITLE = 'ВЕЛОКЛУБ FISHKA'
 export const sections: Section[] = [
   {
     key: 'rating',
-    title: 'Клубный рейтинг',
+    title: 'Клубный зачет',
     subtitle: 'Очки клубного зачёта, обновляются каждую неделю',
     icon: 'chart',
     tabs: [
