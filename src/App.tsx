@@ -13,7 +13,7 @@ import { ADMIN_FLAG_EVENT, readAdminFlag, setAdminFlag } from './adminFlag'
 
 const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
   { to: '/', label: 'Главная', icon: 'home', end: true },
-  { to: '/zachety', label: 'Зачеты', icon: 'trophy' },
+  { to: '/zachety', label: 'События', icon: 'trophy' },
   { to: '/stats', label: 'Статистика клуба', icon: 'chart' },
   { to: '/events', label: 'Мероприятия', icon: 'calendar' },
   { to: '/gallery', label: 'Галерея', icon: 'image' },
