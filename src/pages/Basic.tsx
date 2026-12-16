@@ -49,7 +49,7 @@ export function Home() {
       <p className="sub">Велоклуб</p>
       <UpcomingRides />
       <p>
-        Зачеты клуба: <Link to="/zachety/rating/table">клубный зачет</Link> обновляется каждую неделю, в <Link to="/zachety/covidbike/table">Covidbike</Link> идёт секретная эпидемия, за <Link to="/zachety/badges/info">значки</Link> можно получить памятный значок, а в <Link to="/zachety/allyear/table">All year ride</Link> нужно закрыть все 365 дат года.
+        События клуба: <Link to="/zachety/rating/table">клубный зачет</Link> обновляется каждую неделю, в <Link to="/zachety/covidbike/table">Covidbike</Link> идёт секретная эпидемия, за <Link to="/zachety/badges/info">значки</Link> можно получить памятный значок, а в <Link to="/zachety/allyear/table">All year ride</Link> нужно закрыть все 365 дат года.
       </p>
     </main>
   )
