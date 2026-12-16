@@ -17,7 +17,7 @@ export function Zachety() {
   return (
     <div className="layout">
       <aside className="side">
-        <h2>Зачеты</h2>
+        <h2>События</h2>
         {sections.map((s) => (
           <NavLink key={s.key} to={`/zachety/${s.key}`}><Icon name={s.icon} />{s.title}</NavLink>
         ))}
