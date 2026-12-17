@@ -28,7 +28,7 @@ export function Awards() {
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.name}>
-                    <td className="l">{surname(r.name)}</td>
+                    <td className="l">{r.name}</td>
                     <td className="l">{r.races.length ? r.races.map((x) => <span key={x.date + x.stage} className="chip">{MEDAL[x.place] ?? ''} {x.stage}: {x.place} место</span>) : '—'}</td>
                     <td className="l">{r.badges.length ? r.badges.map((b) => <span key={b} className="chip">{b}</span>) : '—'}</td>
                   </tr>
