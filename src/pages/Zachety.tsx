@@ -6,6 +6,7 @@ import { firstTab, sections, type Block } from '../content'
 import { MONTHS, fmt, points, ratingYears, standings } from '../stats'
 import { AllYearTable } from './AllYear'
 import { Status, useYear } from '../ui'
+import { Meter, cascade } from '../motion'
 import { badgeGroups, badgeImageUrl, badgeIntro, badgeList, secretBadgeNames, secretGroupTitle } from '../badges'
 
 export function Zachety() {
@@ -102,9 +103,9 @@ function RatingTable() {
               <thead><tr><th>#</th><th></th><th className="l">Участник</th><th>Пробег, км</th><th>Набор, м</th><th>Очки</th></tr></thead>
               <tbody>
                 {rows.map((r, i) => (
-                  <tr key={r.member.id}>
+                  <tr key={r.member.id} className={`casc${i < 3 ? ` top top${i + 1}` : ''}`} style={cascade(i)}>
                     <td>{i + 1}</td><td>{MEDAL[i] ?? ''}</td><td className="l">{r.member.name}</td>
-                    <td>{fmt(r.km)}</td><td>{fmt(r.elevation)}</td><td className="pts">{fmt(r.points)}</td>
+                    <td>{fmt(r.km)}</td><td>{fmt(r.elevation)}</td><td className="pts">{fmt(r.points)}<Meter part={r.points / (rows[0]?.points || 1)} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -210,6 +211,9 @@ function BadgeImg({ name }: { name: string }) {
 }
 
 function BadgesInfo() {
+  const { badges, loading } = useData()
+  // сколько участников клуба уже получили значок (пока данные грузятся, ничего не приглушаем)
+  const got = (name: string) => new Set(badges.filter((a) => a.badge === name).map((a) => a.memberId)).size
   return (
     <>
       <p className="text intro">{badgeIntro}</p>
@@ -217,16 +221,20 @@ function BadgesInfo() {
         <section key={g.title}>
           <h3 className="h3">{g.title}</h3>
           <ul className="badges">
-            {g.badges.map((b) => (
-              <li key={b.name}>
-                <BadgeImg name={b.name} />
-                <div>
-                  <h3>{b.name}</h3>
-                  <span className={`cat${b.category === 'Элита' ? ' elite' : b.category === 'Сложный' ? ' hard' : ''}`}>{b.category}</span>
-                  <p>{b.text}</p>
-                </div>
-              </li>
-            ))}
+            {g.badges.map((b) => {
+              const n = got(b.name)
+              return (
+                <li key={b.name} className={loading ? undefined : n ? 'earned' : 'unearned'}>
+                  <BadgeImg name={b.name} />
+                  <div>
+                    <h3>{b.name}</h3>
+                    <span className={`cat${b.category === 'Элита' ? ' elite' : b.category === 'Сложный' ? ' hard' : ''}`}>{b.category}</span>
+                    <p>{b.text}</p>
+                    {n > 0 && <p className="got">Получили в клубе: {n}</p>}
+                  </div>
+                </li>
+              )
+            })}
           </ul>
         </section>
       ))}
@@ -234,7 +242,7 @@ function BadgesInfo() {
         <h3 className="h3">{secretGroupTitle}</h3>
         <ul className="badges">
           {secretBadgeNames.map((n) => (
-            <li key={n} className="secret">
+            <li key={n} className={`secret${!loading && got(n) ? ' earned' : ''}`}>
               <BadgeImg name={n} />
               <div><h3>{n}</h3><p>Условия скрыты.</p></div>
             </li>

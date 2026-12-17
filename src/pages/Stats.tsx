@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { useData } from '../data'
 import { MONTHS, SEASONS, fmt, yearsOf } from '../stats'
 import { Status, useYear } from '../ui'
+import { CountUp, Meter, cascade } from '../motion'
 import type { Result } from '../types'
 
 type Agg = { km: number; elev: number; people: number }
@@ -53,17 +54,18 @@ export function Stats() {
       <div className="bar">{select}</div>
       <Status>
         <div className="cards">
-          <div><b>{fmt(totalKm)}</b><span>км проехал клуб</span></div>
-          <div><b>{fmt(totalElev)}</b><span>м набора высоты</span></div>
-          <div><b>{people}</b><span>участников катались</span></div>
+          <div><b><CountUp value={totalKm} /></b><span>км проехал клуб</span></div>
+          <div><b><CountUp value={totalElev} /></b><span>м набора высоты</span></div>
+          <div><b><CountUp value={people} /></b><span>участников катались</span></div>
         </div>
 
         <h2 className="h3">Километры по месяцам</h2>
         <div className="chart" role="img" aria-label="Километры клуба по месяцам">
           {byMonth.map((m, i) => (
-            <div key={i} className="col">
+            <div key={i} className="col" style={{ ['--i' as string]: i } as CSSProperties}>
               <div className="track">
                 <div className="barv" style={{ height: `${(m.km / max) * 100}%` }}>
+                  <i className="fill" />
                   {m.km > 0 && <span className="val">{fmt(m.km)}</span>}
                 </div>
               </div>
@@ -107,12 +109,12 @@ export function Stats() {
               {byPerson.map((p, i) => {
                 const isOpen = open === p.member.id
                 return [
-                  <tr key={p.member.id}>
+                  <tr key={p.member.id} className="casc" style={cascade(i)}>
                     <td>{i + 1}</td>
                     <td className="l">
                       <button type="button" className="who" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : p.member.id)}>{p.member.name}</button>
                     </td>
-                    <td className="pts">{fmt(p.km)}</td>
+                    <td className="pts">{fmt(p.km)}<Meter part={p.km / (byPerson[0]?.km || 1)} /></td>
                     <td>{fmt(p.elev)}</td>
                     <td>{p.active}</td>
                   </tr>,

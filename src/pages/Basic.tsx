@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useData } from '../data'
 import { byRank, memberColor } from '../ranks'
 import { clubRide, races } from '../events'
+import { untilText } from '../motion'
 
 const MON_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
 const isoLocal = (d: Date) => d.toLocaleDateString('sv-SE')
@@ -24,14 +25,14 @@ function UpcomingRides() {
     <div className="next">
       <section className="nextcard">
         <h2>Клубный заезд</h2>
-        <p className="when"><b>Воскресенье, {human(sunday)}, {clubRide.time}</b></p>
+        <p className="when"><b>Воскресенье, {human(sunday)}, {clubRide.time}</b> <span className="until">{untilText(sunday)}</span></p>
         <p>Маршрут и место встречи — в телеграм-канале <a href={clubRide.telegramUrl} target="_blank" rel="noopener noreferrer">{clubRide.telegramLabel}</a>.</p>
       </section>
       <section className="nextcard">
         <h2>Соревнования</h2>
         {race ? (
           <>
-            <p className="when"><b>{human(race.date)}{race.dateEnd ? ` – ${human(race.dateEnd)}` : ''}</b></p>
+            <p className="when"><b>{human(race.date)}{race.dateEnd ? ` – ${human(race.dateEnd)}` : ''}</b> <span className="until">{untilText(race.date, race.dateEnd)}</span></p>
             <p>{race.name}<br /><small>{race.place}</small></p>
             <p><a href={race.url} target="_blank" rel="noopener noreferrer">Подробности и регистрация ↗</a> · <Link to="/events">весь календарь</Link></p>
           </>
