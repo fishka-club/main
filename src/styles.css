@@ -165,7 +165,8 @@ td { padding: 12px; text-align: center; border-top: 1px solid var(--line); font-
 .chart { display: flex; gap: 6px; height: 220px; margin: 6px 0 18px; padding-top: 20px; }
 .col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
 .track { position: relative; flex: 1; width: 100%; }
-.barv { position: absolute; left: 0; right: 0; bottom: 0; background: var(--red); border-radius: 4px 4px 0 0; min-height: 2px; }
+.barv { position: absolute; left: 0; right: 0; bottom: 0; min-height: 2px; }
+.barv .fill { position: absolute; inset: 0; background: var(--red); border-radius: 4px 4px 0 0; transform-origin: bottom; }
 .barv .val { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 2px; font-size: 11px; color: var(--muted); white-space: nowrap; }
 .col .mon { font-size: 12px; margin-top: 4px; }
 @media (max-width: 760px) {
@@ -196,18 +197,19 @@ small { color: var(--muted); font-weight: 400; font-size: 12px; }
 /* All year ride: календарь */
 .linkbtn { background: none; border: 0; padding: 0; color: var(--red); font: 700 16px Roboto, sans-serif; cursor: pointer; text-decoration: underline; }
 .cal { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; text-align: left; padding: 6px 4px; }
-.calm b { display: block; margin-bottom: 4px; font: 700 14px Montserrat, sans-serif; }
+.calm b { display: block; width: fit-content; position: relative; margin-bottom: 4px; font: 700 14px Montserrat, sans-serif; }
 /* месяц закрыт полностью: название вычеркнуто красной горизонтальной чертой */
-.calm b.done { color: var(--muted); text-decoration: line-through; text-decoration-color: #d60606; text-decoration-thickness: 2px; }
+.calm b.done { color: var(--muted); }
+.calm b.done::after { content: ''; position: absolute; left: -2px; right: -2px; top: 55%; height: 2px; background: #d60606; transform-origin: left; }
 .calg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .cd { text-align: center; font-size: 12px; padding: 3px 0; border-radius: 4px; background: var(--bg); }
 /* закрытый день: красный диагональный крест поверх приглушённого числа (цвет креста и толщина: #d60606 и 1px) */
 .cd.on {
-  color: var(--muted); border: 1px solid var(--line);
-  background:
+  color: var(--muted); border: 1px solid var(--line); background-color: #fff;
+  background-image:
     linear-gradient(to top right, transparent calc(50% - 1px), #d60606 calc(50% - 1px), #d60606 calc(50% + 1px), transparent calc(50% + 1px)),
-    linear-gradient(to bottom right, transparent calc(50% - 1px), #d60606 calc(50% - 1px), #d60606 calc(50% + 1px), transparent calc(50% + 1px)),
-    #fff;
+    linear-gradient(to bottom right, transparent calc(50% - 1px), #d60606 calc(50% - 1px), #d60606 calc(50% + 1px), transparent calc(50% + 1px));
+  background-repeat: no-repeat; background-position: center; background-size: 100% 100%;
 }
 .cd.bonus { font-style: italic; opacity: .8; }
 
@@ -257,7 +259,7 @@ small { color: var(--muted); font-weight: 400; font-size: 12px; }
 .nextcard { padding: 14px 18px; border-left: 4px solid var(--red); background: var(--bg); border-radius: 0 8px 8px 0; }
 .nextcard h2 { margin: 0 0 6px; font: 800 18px Montserrat, sans-serif; text-transform: uppercase; }
 .nextcard p { margin: 4px 0; }
-.nextcard .when { font-size: 18px; }
+.nextcard .when { font-size: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 @media (max-width: 760px) { .next { grid-template-columns: 1fr; } }
 
 /* Статистика клуба: разбор по участнику */
@@ -268,3 +270,63 @@ tr.detail > td { background: var(--bg); padding: 12px 14px; }
 .detailgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; text-align: left; }
 .detailgrid h4 { margin: 0 0 6px; font: 700 14px Montserrat, sans-serif; }
 .detailgrid table { background: #fff; }
+
+/* ===== Эффекты и удобство. Все движения включаются только если у человека не включено «уменьшить анимацию» ===== */
+
+/* Главная: сколько осталось до события */
+.until { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--red); color: #fff; font: 700 13px Montserrat, sans-serif; vertical-align: middle; white-space: nowrap; }
+.until:empty { display: none; }
+
+/* Карточки: лёгкий подъём при наведении мышью */
+.nextcard, .ride, .badges li, .cards div { transition: transform .2s ease, box-shadow .2s ease; }
+@media (hover: hover) {
+  .nextcard:hover, .ride:hover, .badges li:hover, .cards div:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.12); }
+}
+
+/* Значки: полученные яркие, ещё никем не полученные приглушены; у полученных при наведении пробегает блик */
+.badges li.unearned .bimg img { filter: grayscale(1); opacity: .45; }
+.badges li.unearned h3 { color: var(--muted); }
+.badges .got { margin-top: 6px; font-size: 13px; font-weight: 500; color: var(--red); }
+.bimg { position: relative; overflow: hidden; }
+.badges li.earned .bimg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.9) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+.secret.earned h3 { color: var(--ink); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .badges li.earned:hover .bimg::after { transform: translateX(120%); transition: transform .7s ease; }
+}
+
+/* Таблицы: подсветка строки, первая тройка, закреплённая шапка */
+tbody tr:not(.detail):hover > td { box-shadow: inset 0 0 0 999px rgba(0,0,0,.035); }
+.top1 td { background: #fff6d6; } .top2 td { background: #f0f2f4; } .top3 td { background: #fbeadb; }
+.top .l { font-weight: 700; }
+.podium li:nth-child(1) { background: #fff6d6; } .podium li:nth-child(2) { background: #f0f2f4; } .podium li:nth-child(3) { background: #fbeadb; }
+.scroll:not(.tbl) { max-height: min(72vh, 680px); }
+.scroll > table > thead th { position: sticky; top: 0; z-index: 2; }
+.adm .scroll { max-height: none; }
+.adm .scroll > table > thead th { position: static; }
+/* помесячная матрица: имя участника остаётся на месте при прокрутке вбок */
+.matrix td:first-child, .matrix th:first-child { position: sticky; left: 0; z-index: 1; background: #fff; border-right: 1px solid var(--line); }
+.matrix thead th:first-child { z-index: 3; background: var(--ink); }
+
+/* Кольцо прогресса (All year ride) и полоса «доля от лидера» */
+.ringcell { display: inline-flex; align-items: center; gap: 10px; }
+.ring { flex: none; }
+.ring-bg { fill: none; stroke: var(--line); stroke-width: 5; }
+.ring-fg { fill: none; stroke: var(--red); stroke-width: 5; stroke-linecap: round; stroke-dashoffset: var(--off); }
+.meter { display: block; height: 4px; margin: 4px auto 0; max-width: 90px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--red); border-radius: 2px; transform-origin: left; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .casc { animation: rowin .4s ease-out both; animation-delay: calc(var(--i, 0) * 35ms); }
+  .barv .fill { animation: grow .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+  .barv .val { animation: rowin .4s ease-out both; animation-delay: calc(var(--i, 0) * 45ms + .5s); }
+  .ring-fg { animation: ringdraw 1s ease-out both; }
+  .meter i { animation: meterin .8s ease-out both; animation-delay: calc(var(--i, 0) * 35ms + .15s); }
+  .cd.on { animation: cross .45s ease-out both; animation-delay: calc(var(--m, 0) * 50ms + var(--d, 0) * 9ms); }
+  .calm b.done::after { animation: strike .5s ease-out both; animation-delay: calc(var(--m, 0) * 50ms + .35s); }
+}
+@keyframes rowin { from { opacity: 0; } to { opacity: 1; } }
+@keyframes grow { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes ringdraw { from { stroke-dashoffset: var(--c); } to { stroke-dashoffset: var(--off); } }
+@keyframes meterin { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes cross { from { background-size: 0 0; } to { background-size: 100% 100%; } }
+@keyframes strike { from { transform: scaleX(0); } to { transform: none; } }

@@ -23,16 +23,18 @@ const NAV: { to: string; label: string; icon: IconName; end?: boolean }[] = [
   { to: '/contacts', label: 'Контакты', icon: 'mail' },
 ]
 
-// Баннер: картинка public/banner.jpg (рекомендуется 1600 × 300 px), поверх неё слева логотип public/club_fishka.png
-// на всю высоту баннера, правее внизу название клуба (красный), под ним девиз (белый). Цвета и размеры: src/styles.css, блок «Баннер».
+// Баннер: картинка public/banner.webp (запасной вариант banner.jpg, рекомендуется 3200 × 482 px), поверх неё слева логотип
+// public/club_fishka.png на всю высоту баннера, правее внизу название клуба (красный), под ним девиз (белый).
+// Цвета и размеры: src/styles.css, блок «Баннер».
+const BANNERS = ['banner.webp', 'banner.jpg']
 function Banner() {
-  const [bg, setBg] = useState(true)
+  const [bg, setBg] = useState(0) // индекс в BANNERS; когда файлы кончились, показывается тёмная заглушка
   const [logo, setLogo] = useState(true)
   const base = import.meta.env.BASE_URL
   return (
     <>
-      {bg
-        ? <img className="bannerimg" src={`${base}banner.jpg`} alt="" onError={() => setBg(false)} />
+      {bg < BANNERS.length
+        ? <img className="bannerimg" src={`${base}${BANNERS[bg]}`} alt="" fetchPriority="high" onError={() => setBg(bg + 1)} />
         : <div className="bannerfallback" />}
       <div className="heroover">
         {logo && <img className="herologo" src={`${base}club_fishka.png`} alt="Велоклуб Фишка" onError={() => setLogo(false)} />}
