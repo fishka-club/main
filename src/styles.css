@@ -284,14 +284,15 @@ tr.detail > td { background: var(--bg); padding: 12px 14px; }
 }
 
 /* Значки: полученные яркие, ещё никем не полученные приглушены; у полученных при наведении пробегает блик */
-.badges li.unearned .bimg img { filter: grayscale(1); opacity: .45; }
-.badges li.unearned h3 { color: var(--muted); }
+/* во вкладке «Выполнение» значки, которых никто ещё не получил, серые; в «Информации» все значки цветные */
+tr.unearned .bimg img { filter: grayscale(1); opacity: .45; }
+tr.unearned .bname { color: var(--muted); }
 .badges .got { margin-top: 6px; font-size: 13px; font-weight: 500; color: var(--red); }
 .bimg { position: relative; overflow: hidden; }
-.badges li.earned .bimg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.9) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+.badges li .bimg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.9) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
 .secret.earned h3 { color: var(--ink); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .badges li.earned:hover .bimg::after { transform: translateX(120%); transition: transform .7s ease; }
+  .badges li:hover .bimg::after { transform: translateX(120%); transition: transform .7s ease; }
 }
 
 /* Таблицы: подсветка строки, первая тройка, закреплённая шапка */
