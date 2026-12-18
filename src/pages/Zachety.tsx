@@ -224,7 +224,7 @@ function BadgesInfo() {
             {g.badges.map((b) => {
               const n = got(b.name)
               return (
-                <li key={b.name} className={loading ? undefined : n ? 'earned' : 'unearned'}>
+                <li key={b.name}>
                   <BadgeImg name={b.name} />
                   <div>
                     <h3>{b.name}</h3>
@@ -256,7 +256,7 @@ function BadgesInfo() {
 const surname = (full: string) => full.trim().split(/\s+/)[0]
 
 function BadgesDone() {
-  const { members, badges } = useData()
+  const { members, badges, loading } = useData()
   const names = [...badgeList.map((b) => b.name), ...new Set(badges.map((a) => a.badge).filter((n) => !badgeList.some((b) => b.name === n)))]
   const who = (badge: string) => [...new Set(
     badges.filter((a) => a.badge === badge)
@@ -272,7 +272,7 @@ function BadgesDone() {
               {names.map((n) => {
                 const w = who(n)
                 return (
-                  <tr key={n}>
+                  <tr key={n} className={!loading && !w.length ? 'unearned' : undefined}>
                     <td className="l"><span className="bname"><BadgeImg name={n} />{n}</span></td>
                     <td className="l">{w.length ? w.map((x) => <span key={x} className="chip">{x}</span>) : '—'}</td>
                     <td className="pts">{w.length}</td>
